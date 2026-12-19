@@ -10,8 +10,8 @@ Data version **2026.12.17.2**: 847 pages, 77,429 words. **847 page fonts, given 
 
 - **About the project:** [mikroserv.co.za/quran](https://mikroserv.co.za/quran/)
 - **See it working:** [Rasheed Hifz App](https://hifz.vcom.co.za) (the Quran app built on it, free) and the [reader with reporting](https://hifz.vcom.co.za/open/).
-- **Want the page fonts for your app?** You don't need to trace anything again: ask us on
-  [mikroserv.co.za](https://mikroserv.co.za/contact/?package=13-line%20Quran%20page%20fonts) or with the issue form ([how](docs/ACCESS.md)). Every request is read
+- **Want the page fonts for your app?** You don't need to trace anything again: email us at
+  [info@mikroserv.co.za](mailto:info@mikroserv.co.za?subject=13-line%20Quran%20page%20fonts%20request) ([how](docs/ACCESS.md)). Every request is read
   and decided by a person at Mikroserv; nothing is given automatically.
 - **Found something that differs from your printed mushaf?** Report it from the reader (no account) or open an
   [issue](https://github.com/owaismai/open-13-line-mushaf/issues).
@@ -75,7 +75,7 @@ All 847 pages were built this way and have been live in the Rasheed Hifz App sin
 ### Getting them
 
 The fonts are **not in this repository**. We give them, with their placement files and a ready example, to projects whose request
-we have read and agreed to, so that nobody has to trace the mushaf again. Ask with the issue form **Request the page fonts**; how
+we have read and agreed to, so that nobody has to trace the mushaf again. Email [info@mikroserv.co.za](mailto:info@mikroserv.co.za?subject=13-line%20Quran%20page%20fonts%20request); how
 it works and the conditions are in [docs/ACCESS.md](docs/ACCESS.md). **No request is approved automatically.**
 
 Each page comes as a font (`NNN.woff2`, one glyph per word) and a placement file (`NNN.json`: per word id, its glyph and ink box
@@ -126,15 +126,19 @@ reciter switches that on. More in [docs/HIFZ_APP.md](docs/HIFZ_APP.md).
 - **Huffaz and ulama:** anything that touches how the text is read is reviewed before release, as a printed mushaf is
   proof-read (tashih).
 
-## Licences and thanks
+## Licences
 
-- **Page fonts:** traced from the Waterval 13-line print with the publisher's written permission; not in this repository, given
+- **Page fonts:** traced from the Waterval 13-line print with written permission; not in this repository, given
   on request after review ([docs/ACCESS.md](docs/ACCESS.md)).
 - **Code** (`site/`, `tools/`, `font/patch_font.py`): MIT, see [LICENSE](LICENSE).
 - **Our data** (`corrections/` and what it adds to `data/`): CC BY 4.0.
 - **The Quran text, word ids and the base layout:** the Quranic Universal Library (qul.tarteel.ai) and Quran.com. Do not alter the text.
 
-With thanks to the publishers of the South African 13-line mushaf, who gave us the files they print from, to QUL / Tarteel,
-Quran.com and QuranWBW.
+## Credits
 
-Made by **Mikroserv**, South Africa ([mikroserv.co.za](https://mikroserv.co.za/quran/)). Created by **Owais Moosagie**.
+- **Owais Moosagie**: originator and developer (conceived the project and did the work).
+- **Afzal Vawda** and **Maryam Moosagie**: co-ordinators.
+- **Marhoom Qari Ismail Essack** (rahimahullah): the mutashabihat.
+- **Hafiz Dr Ismail Omar**: for making this possible.
+
+Made by **Mikroserv**, South Africa ([mikroserv.co.za](https://mikroserv.co.za/quran/)).

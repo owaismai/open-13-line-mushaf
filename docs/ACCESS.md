@@ -18,19 +18,17 @@ word**, words can be **hidden and revealed** for memorising (each word is its ow
 
 ## How to ask
 
-Either fill in the form on our website, which comes straight to us:
-**https://mikroserv.co.za/contact/?package=13-line%20Quran%20page%20fonts** (no GitHub account needed), or
-open an issue with the form **Request the page fonts** ([new issue](https://github.com/owaismai/open-13-line-mushaf/issues/new/choose)). Say who you
-are, what it is for and whether it is free for its users. The issue is public: no phone numbers or private email there.
+Email [info@mikroserv.co.za](mailto:info@mikroserv.co.za?subject=13-line%20Quran%20page%20fonts%20request) with the subject "13-line Quran page fonts request". Say who you are (person or organisation),
+what the project is, who will use it, whether it is free for its users, and how you will show the pages.
 
 ## What happens next
 
-1. A person at Mikroserv reads the request. **Nothing is approved automatically**, and opening the issue grants nothing.
-2. We may ask questions on the issue, then answer yes or no there.
+1. A person at Mikroserv reads the request. **Nothing is approved automatically**, and asking grants nothing.
+2. We may ask questions, then answer yes or no by email.
 3. If yes, we arrange how to send the files privately. They are for the project you described; do not pass them on.
 
 ## Conditions
 
-- Never alter the Quran text, and credit the print ("Waterval 13-line Mushaf, South Africa") and this project.
+- Never alter the Quran text, and credit this project ("Open 13-line Mushaf, Mikroserv").
 - Report anything that differs from the printed mushaf, so every app gets the fix.
 - The permission is for the project you described; ask again for another.

@@ -1,7 +1,7 @@
 # Rasheed Hifz App
 
 **https://hifz.vcom.co.za**: a free Quran app for memorising and revising, on the South African 13-line mushaf drawn from the page fonts in
-this repository. Made by Mikroserv in South Africa, created by Owais Moosagie. Works in any modern browser (phone, tablet, Galaxy Fold, computer); an Android
+this repository. Made by Mikroserv in South Africa (Owais Moosagie). Works in any modern browser (phone, tablet, Galaxy Fold, computer); an Android
 app adds Do Not Disturb while you recite.
 
 ## Reading
