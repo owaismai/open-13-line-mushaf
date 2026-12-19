@@ -1,8 +1,11 @@
-# A release for every pushed tag v* (Zenodo archives releases and gives them a DOI). Notes come from RELEASE_NOTES.md.
+# A release (and its tag) for each data version: runs when RELEASE_NOTES.md changes on main, or by hand. Zenodo archives
+# releases and gives them a DOI. The tag is v + data/meta.json dataset_version; an existing release is left as it is.
 name: release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: [RELEASE_NOTES.md]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -13,4 +16,7 @@ jobs:
       - run: python3 tools/check_data.py
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "Open 13-line Mushaf $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md --verify-tag
+        run: |
+          TAG="v$(python3 -c "import json;print(json.load(open('data/meta.json'))['dataset_version'])")"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG exists"; exit 0; fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Open 13-line Mushaf $TAG" --notes-file RELEASE_NOTES.md

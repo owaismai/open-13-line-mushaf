@@ -1,4 +1,4 @@
-All 847 pages of the South African 13-line Indo-Pak mushaf (Waterval print, Taj Company layout) as page data: 13 lines per
+First public release. All 847 pages of the South African 13-line Indo-Pak mushaf (Waterval print, Taj Company layout) as page data: 13 lines per
 page, the Unicode text and QUL word ids (`surah:ayah:word`) of all 77,429 words, and the corrections read from the print.
 Data version 2026.12.17.2, checked with `tools/check_data.py`.
 
