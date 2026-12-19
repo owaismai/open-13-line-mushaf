@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open 13-line Mushaf</title>
+<meta name="description" content="The 13-line Indo-Pak Mushaf typeset as text, page by page against the print. Tap a word, line, ayah or margin mark to report where it differs from the printed mushaf.">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="open.css">
+</head>
+<body data-theme="light" class="om">
+<header class="om-top">
+  <a class="om-title" href="#/about" title="About this project and how to help">Open 13-line Mushaf <small>work in progress</small></a>
+  <nav class="om-nav" aria-label="Pages">
+    <button id="om-next" class="om-btn" aria-label="Next page" title="Next page">‹</button>
+    <button id="om-goto" class="om-btn om-page" aria-label="Go to a page or ayah" title="Go to a printed page, or surah:ayah">…</button>
+    <button id="om-prev" class="om-btn" aria-label="Previous page" title="Previous page">›</button>
+  </nav>
+  <button id="om-reps" class="om-btn om-reps" hidden title="Reports on this page"></button>
+</header>
+<p class="om-hint" id="om-hint">Tap a word, a line, an ayah number or a margin mark that looks different from your printed mushaf.</p>
+<main id="om-main" class="om-main"><div id="om-spread" class="om-spread"></div></main>
+<div id="om-sheet" class="om-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="om-sheet-h"></div>
+<script type="module" src="open.js"></script>
+</body>
+</html>

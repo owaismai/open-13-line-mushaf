@@ -1,0 +1,40 @@
+# Where each para (juz) starts in the Indo-Pak 13-line Mushaf (Taj and Qudratullah layouts), 25 Oct 2026.
+# The dataset's `juzs` table (quran.com) has the Arab (Madani) juz divisions; the Indo-Pak print divides 7 paras differently,
+# each named after its first words as printed in the page header (mushaf.js JUZ_NAMES):
+#   4 لن تنالوا 3:92 (Arab 3:93), 7 واذا سمعوا 5:83 (5:82), 11 يعتذرون 9:94 (9:93), 14 ربما 15:2 (15:1),
+#   20 امن خلق 27:60 (27:56), 21 اتل ما اوحي 29:45 (29:46), 23 وما لي 36:22 (36:28).
+# Checked against both 13-line layouts: every one of these 30 starts is the first word of a row, and the 7 above are each the
+# first word of a page (84, 168, 280, 364, 532, 558, 612), where the Arab starts fell in the middle of a row (juz 11 page 279
+# row 10, juz 23 page 612 row 6). Read by server/api/quran.js (juz_start, the page header's para, the ruku number in the para,
+# locate ?juz=). test/dataset.test.js checks every row.
+juz	verse	first_word
+1	1:1	بِسْمِ
+2	2:142	سَیَقُوْلُ
+3	2:253	تِلْكَ
+4	3:92	لَنْ
+5	4:24	وَّالْمُحْصَنٰتُ
+6	4:148	لَا
+7	5:83	وَاِذَا
+8	6:111	وَلَوْ
+9	7:88	قَالَ
+10	8:41	وَاعْلَمُوْۤا
+11	9:94	یَعْتَذِرُوْنَ
+12	11:6	وَمَا
+13	12:53	وَمَاۤ
+14	15:2	رُبَمَا
+15	17:1	سُبْحٰنَ
+16	18:75	قَالَ
+17	21:1	اِقْتَرَبَ
+18	23:1	قَدْ
+19	25:21	وَقَالَ
+20	27:60	اَمَّنْ
+21	29:45	اُتْلُ
+22	33:31	وَمَنْ
+23	36:22	وَمَا
+24	39:32	فَمَنْ
+25	41:47	اِلَیْهِ
+26	46:1	حٰمٓ
+27	51:31	قَالَ
+28	58:1	قَدْ
+29	67:1	تَبٰرَكَ
+30	78:1	عَمَّ

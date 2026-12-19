@@ -1,0 +1,8 @@
+# the font is QuranWBW's: downloaded and patched locally by font/fetch_font.sh, never committed
+site/fonts/
+*.ttf
+*.otf
+# page scans and photos of printed mushafs are reference only
+scans/
+_site/
+__pycache__/

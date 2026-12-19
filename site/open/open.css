@@ -1,0 +1,46 @@
+/* The Open 13-line Mushaf reader (web/open/, ARCHITECTURE 5bw), on the app's design tokens in ../styles.css */
+body.om { --om-sel: #d33; --om-rep: #e0a400; }
+.om-top { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #0f3d2e; color: #fff; min-height: 44px; flex: none; }
+.om-title { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.om-title small { font-weight: 400; opacity: .75; font-size: 12px; margin-left: 4px; }
+.om-nav { display: flex; gap: 4px; align-items: center; }
+.om-btn { appearance: none; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 8px; min-height: 36px; padding: 0 12px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.om-top .om-btn { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
+.om-top .om-btn:not(.om-page):not(.om-reps) { font-size: 22px; width: 38px; padding: 0; }
+.om-reps { background: var(--om-rep) !important; color: #000 !important; border: 0 !important; font-size: 13px !important; }
+.om-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.om-hint { margin: 0; padding: 6px 12px; font-size: 13px; color: var(--muted); background: var(--surface-2); flex: none; text-align: center; }
+.om-main { flex: 1; overflow: auto; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 6px 8px 24px; }
+.om-spread { display: flex; justify-content: center; align-items: flex-start; }
+.om-spread .mpage { cursor: pointer; }
+/* what is chosen in the sheet, what is already reported, a word opened from a link */
+.om-sel { outline: 2px solid var(--om-sel); outline-offset: 1px; border-radius: 3px; }
+.ml.om-sel, .mpage.om-sel { outline-offset: -1px; }
+.w.om-rep { box-shadow: inset 0 -3px 0 var(--om-rep); }
+.ml.om-rep { box-shadow: inset 4px 0 0 var(--om-rep), inset -4px 0 0 var(--om-rep); }
+.w.om-flash { background: rgba(224, 164, 0, .28); border-radius: 3px; }
+/* the sheet: a card at the bottom on a phone, in the middle on a wide screen; never over the chosen spot's row when it can help it */
+.om-sheet { position: fixed; inset: 0; background: rgba(0,0,0,.28); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.om-sheet[hidden] { display: none; }
+.om-card { background: var(--surface); color: var(--ink); width: min(560px, 100%); max-height: 78vh; overflow: auto; border-radius: 14px 14px 0 0; padding: 14px 16px 16px; box-shadow: 0 -6px 30px rgba(0,0,0,.2); }
+@media (min-width: 700px) { .om-sheet { align-items: center; } .om-card { border-radius: 14px; } }
+.om-card h2 { margin: 0 0 2px; font-size: 18px; }
+.om-card h3 { margin: 12px 0 6px; font-size: 14px; }
+.om-small { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; }
+.om-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.om-chip { appearance: none; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13.5px; cursor: pointer; min-height: 34px; }
+.om-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.om-ar { font-family: IndopakNastaleeq, serif; font-size: 18px; line-height: 1; }
+.om-field { display: block; margin-top: 10px; font-size: 14px; }
+.om-field textarea, .om-field input:not([type=file]) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; padding: 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.om-field input[type=file] { display: block; margin-top: 4px; max-width: 100%; }
+.om-more { margin-top: 10px; font-size: 14px; }
+.om-agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; }
+.om-err { color: #b00020; font-size: 13.5px; margin: 8px 0 0; }
+.om-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+.om-list { padding-left: 18px; margin: 8px 0; font-size: 14px; }
+.om-list li { margin-bottom: 8px; }
+/* margin marks are tappable here (the app keeps them out of the way: pointer-events none), with a larger target */
+body.om .mlabel { pointer-events: auto; cursor: pointer; padding: 6px 4px; margin: -6px -4px; }
+.mlabel.om-sel { outline-offset: 2px; }
+.mlabel.om-rep { box-shadow: 0 0 0 3px var(--om-rep); border-radius: 4px; }

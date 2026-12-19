@@ -1,0 +1,45 @@
+name: Not like the print
+description: A word, line, ayah, margin mark or page part that differs from the printed 13-line mushaf
+title: "Not like the print: page "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Easiest: tap the place in the reader (https://hifz.vcom.co.za/open/) and send it from there. Otherwise fill this in.
+        **Please add a photo of the same place in your printed mushaf** (drag it into the box at the bottom).
+  - type: dropdown
+    id: target
+    attributes:
+      label: What is it?
+      options: [A word, A line, An ayah (or its number), A margin mark (rub, nisf, thuluth, ruku, juz name), Heading / basmalah / header / footer, The whole page]
+    validations: { required: true }
+  - type: input
+    id: page
+    attributes:
+      label: Printed page and line
+      description: The page number printed on the mushaf page, and the line (1-13 from the top)
+      placeholder: "e.g. page 43, line 3"
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Surah:ayah (and the word, if it is a word)
+      placeholder: "e.g. 2:204, the word وَهُوَ"
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is wrong?
+      options: [Letter shape looks different, Harakah or sign wrong or misplaced, Spacing or width, Line ends on a different word, Margin mark wrong or missing, Something missing, Something not in the print, "Heading, frame or page number", Other]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What does the print have?
+      description: Describe the difference. Drag a photo of your printed page here.
+    validations: { required: true }
+  - type: input
+    id: edition
+    attributes:
+      label: Your printed mushaf
+      description: Publisher and edition if you know it (e.g. Waterval, Taj Company 13-line)

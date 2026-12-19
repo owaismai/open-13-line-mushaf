@@ -1,0 +1,23 @@
+name: pages
+# The reader on GitHub Pages (Settings > Pages > Source: GitHub Actions). It loads the font as published on QUL's CDN; reports are
+# opened as GitHub issues here. The reader with the print-patched font and reports without an account is https://hifz.vcom.co.za/open/.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir _site && cp -r site data index.html _site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: d
+        uses: actions/deploy-pages@v4

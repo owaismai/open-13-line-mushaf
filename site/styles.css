@@ -1,0 +1,1113 @@
+/* GOLDNET Hifz: one design system (redesign of 27 Oct 2026): emerald, warm ivory and parchment, a little gold; one type
+   scale, three themes, the Mushaf page first. The page's own rules (13 fixed rows, frames, marks) are further down and
+   unchanged by the redesign. */
+:root {
+  --fs-s: 13px; --fs-m: 15px; --fs-l: 17px; --ctl: 42px; --rad: 12px; --rad-s: 8px; --rad-l: 20px;
+  --bg: #f3ecdc; --paper: #fbf7ec; --ink: #1d1a14; --muted: #6b6250; --line: #e3d8bf; --line-2: #cfc2a3; --accent: #0f3d2e; --accent-ink: #f7f2e6;
+  --surface: #fffcf5; --surface-2: #f5eedd; --accent-2: #145a43; --accent-3: #1f7a58; --accent-soft: rgba(15,61,46,.08); --gold: #a8843a; --gold-2: #d9b968; --gold-soft: #f3e6c1;
+  --ok: #1f7a3f; --bad: #b3261e; --warn: #b26a00; --info: #2d5fa8; --hint: #7a4fb3; --unsure: #8a8a8a;
+  --shadow: 0 1px 2px rgba(40,30,10,.06), 0 4px 14px rgba(40,30,10,.09); --shadow-l: 0 18px 48px rgba(20,14,4,.26);
+  --hdr: linear-gradient(180deg, #11432f, #0c3326); --dock-bg: #fffdf7; --dock-ink: #141414; --dock-line: #c9c6bd;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+body[data-theme="light"] { --bg: #eef0ee; --paper: #ffffff; --ink: #111; --muted: #565b57; --line: #dfe2df; --line-2: #c7ccc8; --accent: #0b5a43; --surface: #ffffff; --surface-2: #f1f3f1; --dock-bg: #ffffff; }
+body[data-theme="dark"] { --bg: #0d100f; --paper: #171b19; --ink: #e8e6df; --muted: #9a9890; --line: #2a302c; --line-2: #3a423d; --accent: #2f9e74; --accent-ink: #0d100f;
+  --surface: #161a18; --surface-2: #1e2421; --accent-2: #2f9e74; --accent-3: #4dbf91; --accent-soft: rgba(77,191,145,.12); --gold: #d4b26a; --gold-soft: #3a3220;
+  --shadow: 0 2px 12px rgba(0,0,0,.6); --hdr: linear-gradient(180deg, #0f2b21, #0b211a); --dock-bg: #141816; --dock-ink: #ecebe6; --dock-line: #414843; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow-x: clip; }
+/* the app is exactly one screen tall and only the reader / panel scrolls: a body taller than the screen (min-height 100dvh
+   against a smaller 100 %) pushed the bottom of the "whole page" under the bottom bar (the user, 18 Oct 2026, Galaxy Fold) */
+body { height: 100vh; height: 100dvh; overflow: hidden; } /* nothing may widen the screen: a fold phone closed to its cover screen must fit again */
+body { background: var(--bg); color: var(--ink); font: var(--fs-m)/1.45 var(--font); display: flex; flex-direction: column; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+body[data-theme="dark"] a { color: var(--accent-3); }
+[hidden] { display: none !important; }
+svg.ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.25em; }
+:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+/* ---- header: one emerald bar (chrome.js headerMode) ---- */
+.top { flex: none; display: flex; flex-direction: column; background: var(--hdr); color: #f3efe4; /* light on the emerald in every theme */ position: relative; z-index: 20; padding-top: env(safe-area-inset-top); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.top-row { display: flex; align-items: center; gap: 2px; padding: 4px 6px; min-height: 48px; }
+.top .ib, .ib { background: transparent; border: 0; color: inherit; width: 40px; height: 40px; border-radius: 50%; font-size: 21px; cursor: pointer; display: inline-grid; place-items: center; flex: none; }
+.top .ib:hover { background: rgba(255,255,255,.1); }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 0; }
+.crumb { flex: 1; min-width: 0; background: transparent; border: 0; color: inherit; height: 42px; border-radius: 10px; padding: 0 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.crumb:hover { background: rgba(255,255,255,.07); }
+.crumb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#crumb-surah { font-weight: 600; font-size: 15.5px; letter-spacing: .01em; } #crumb-meta { font-size: 12px; opacity: .72; }
+.rec-indicator { display: inline-flex; align-items: center; gap: 5px; color: #ffb4ab; font-weight: 700; font-size: 11px; letter-spacing: .08em; padding: 0 6px; }
+.rec-indicator::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4e; box-shadow: 0 0 0 3px rgba(255,90,78,.25); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.look-toggle { height: 30px; padding: 0 10px 0 8px; margin-right: 2px; border-radius: 15px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.look-toggle svg.ic { width: 15px; height: 15px; }
+.look-toggle[aria-pressed="true"] { background: rgba(255,255,255,.14); }
+@media (max-width: 520px) { .look-toggle span { display: none; } .look-toggle { padding: 0 7px; } #btn-bookmark { display: none; } }
+@media (max-width: 380px) { .top .ib { width: 36px; } }
+/* compact: one thin row, the para bar inline (tap ⌄ for the full one) */
+body.hdr-compact .top { flex-direction: row; align-items: center; min-height: 40px; padding-left: 2px; padding-right: 2px; }
+body.hdr-compact .top-row { display: contents; }
+body.hdr-compact #btn-menu { order: 0; width: 36px; height: 36px; }
+body.hdr-compact .crumb { order: 1; flex: 0 1 auto; max-width: 30%; height: 36px; padding: 0 6px; }
+body.hdr-compact .crumb > span { display: none; }
+body.hdr-compact .crumb::before { content: attr(data-short); font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.hdr-compact .rec-indicator { order: 3; }
+body.hdr-compact .top-right { order: 4; margin-left: 0; }
+body.hdr-compact #btn-look, body.hdr-compact #btn-bookmark, body.hdr-compact #btn-view { display: none; }
+@media (max-width: 599px) { body.hdr-compact:not(.in-panel) #btn-search, body.hdr-compact:not(.in-panel) #btn-settings { display: none; } }
+body.hdr-compact.no-parabar .crumb, body.hdr-compact .top:has(#parabar[hidden]) .crumb { flex: 1; max-width: none; }
+body.hdr-hidden:not(.in-panel) .top { display: none; }
+/* settings, history and the other screens: the title row only (back to the Mushaf through the crumb or the menu) */
+body.in-panel .top { flex-direction: column; align-items: stretch; }
+body.in-panel .top-row { display: flex; }
+body.in-panel .crumb > span { display: block; } body.in-panel .crumb::before { content: none; }
+body.in-panel .crumb { max-width: none; flex: 1; }
+body.in-panel #parabar, body.in-panel #btn-look, body.in-panel #btn-bookmark, body.in-panel #btn-view { display: none; }
+
+/* ---- the bottom bar: docked under the page, never over it (chrome.js dockMode) ---- */
+.dock { flex: none; position: relative; z-index: 20; background: var(--dock-bg); }
+.bottom { display: flex; justify-content: space-around; align-items: stretch; gap: 2px; padding: 3px 6px; padding-bottom: calc(3px + env(safe-area-inset-bottom)); background: var(--dock-bg); border-top: 1px solid var(--line); }
+.nb { flex: 1; min-width: 0; min-height: 50px; border: 0; background: transparent; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; color: var(--ink); opacity: .82; font-size: 22px; transition: background-color .15s, color .15s; -webkit-user-select: none; user-select: none; }
+.nb .nb-ico { display: inline-grid; place-items: center; height: 24px; } .nb .nb-ico svg.ic { width: 22px; height: 22px; }
+.nb .nb-lbl { font-size: 11px; white-space: nowrap; letter-spacing: .01em; }
+.nb:hover { opacity: 1; background: var(--accent-soft); }
+.nb[aria-pressed="true"] { opacity: 1; color: var(--accent); background: var(--accent-soft); }
+body[data-theme="dark"] .nb[aria-pressed="true"] { color: var(--accent-3); }
+.nb.pg { flex: .7; } .nb.pg .nb-lbl { display: none; }
+.hide-grp, .go-wrap { display: flex; min-width: 0; }
+.hide-grp { display: contents; }
+@media (max-width: 400px) { body.dock-full.hiding .nb .nb-lbl { display: none; } }
+.nb.rv { flex: .8; }
+/* the one Recite / Listen button: red while it records, green while paused (tap to carry on), mode shown by its icon */
+.nb.go { -webkit-touch-callout: none; user-select: none; touch-action: manipulation; }
+.nb.mic[aria-pressed="true"] { color: var(--bad); }
+.nb.go[data-state="paused"] { color: var(--ok); }
+.nb.go[data-mode="listen"][data-state="live"] { color: var(--accent); }
+main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.view { flex: 1; min-height: 0; }
+
+/* ultra minimal (the default; the user's monochrome reference): a slim white bar of three quiet controls, black line icons,
+   thin grey outlines; no colour, no glow. Every other control is under ⋯ (chrome.js controlsSheet). */
+body.dock-minimal .bottom { justify-content: center; align-items: center; gap: 10px; padding: 6px 10px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); border-top-color: color-mix(in srgb, var(--dock-line) 55%, transparent); }
+body.dock-minimal .nb { flex: none; width: 44px; height: 44px; min-height: 0; border-radius: 50%; border: 1.25px solid var(--dock-line); background: var(--dock-bg); color: var(--dock-ink); opacity: 1; }
+body.dock-minimal .nb .nb-lbl, body.dock-minimal .full-only { display: none; }
+body.dock-minimal .nb:hover { background: color-mix(in srgb, var(--dock-ink) 5%, var(--dock-bg)); }
+body.dock-minimal .nb[aria-pressed="true"] { background: var(--dock-ink); color: var(--dock-bg); border-color: var(--dock-ink); }
+body.dock-minimal .bottom { height: calc(58px + env(safe-area-inset-bottom)); }
+body.dock-minimal .hide-grp, body.dock-minimal .go-wrap { display: flex; flex: none; gap: 6px; padding: 0; border-radius: 26px; align-items: center; }
+body.dock-minimal.hiding .hide-grp { padding: 2px 3px 2px 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--dock-line) 60%, transparent); }
+body.dock-minimal.hiding #btn-hide { border-color: transparent; }
+body.dock-minimal .nb.go[data-state="live"], body.dock-minimal .nb.go[data-state="paused"] { color: var(--dock-ink); position: relative; }
+body.dock-minimal .nb.go[aria-pressed="true"] { background: var(--dock-bg); color: var(--dock-ink); border-color: var(--dock-ink); border-width: 1.5px; }
+body.dock-minimal .nb.go[data-state="live"]::after { content: ""; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: #d33; }
+body.dock-minimal .go-wrap .go-stop { color: var(--dock-ink); min-width: 0; border-radius: 50%; }
+body.dock-minimal .nb.pg { opacity: .55; border-color: transparent; }
+@media (pointer: coarse) { body.dock-minimal .nb.pg { display: none; } }
+@media (min-width: 760px) { body.dock-minimal .nb.pg { margin: 0 18px; } }
+/* auto-hide: away after a quiet spell; zero UI: no header, no bottom bar. The handle brings them back. */
+body.dock-away .bottom, body.ui-zero:not(.ui-peek) .bottom, body.ui-zero:not(.ui-peek):not(.in-panel) .top { display: none; }
+body.dock-away .dock, body.ui-zero:not(.ui-peek) .dock { --strip: 0px; background: transparent; }
+body.dock-away .tray > :not(#page-check):not(:has(#rb-cands, .follow-btn)), body.ui-zero:not(.ui-peek) .tray > :not(#page-check):not(:has(#rb-cands, .follow-btn)) { display: none; }
+.dock-handle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: calc(20px + env(safe-area-inset-bottom)); padding: 0 0 env(safe-area-inset-bottom); border: 0; background: transparent; cursor: pointer; }
+.dh-pill { width: 46px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: width .2s, background .2s; }
+.dock-handle:hover .dh-pill { width: 64px; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.dh-rec { width: 7px; height: 7px; border-radius: 50%; background: #d33; animation: blink 1.2s infinite; }
+
+/* reader */
+.reader { display: flex; flex-direction: column; align-items: center; padding: 6px; overflow: auto; }
+/* the page as big as the room allows: a slimmer margin round it on a phone (app.js readerBox reads this padding) */
+@media (max-width: 600px), (max-height: 520px) { .reader { padding: 4px 3px; } }
+.spread { display: flex; flex-direction: row; justify-content: center; align-items: flex-start; gap: 10px; width: 100%; }
+/* two facing pages meet at the binding as in a printed book (lower page on the right): a soft crease down the middle */
+.spread.two { gap: 2px; position: relative; }
+.spread.two::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; transform: translateX(-50%); pointer-events: none; z-index: 3;
+  background: linear-gradient(to right, transparent, rgba(60,40,10,.10) 40%, rgba(40,25,5,.22) 50%, rgba(60,40,10,.10) 60%, transparent); }
+body[data-theme="dark"] .spread.two::before { background: linear-gradient(to right, transparent, rgba(0,0,0,.35) 50%, transparent); }
+.reader-note { margin-top: 8px; font-size: var(--fs-s); color: var(--muted); text-align: center; }
+
+/* The Mushaf page: 13 fixed rows, never reflowed. --w is the page width in px, --fs the Quran font size. */
+.mpage { position: relative; width: var(--w); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); border-radius: 4px; padding: calc(var(--w) * .02) calc(var(--w) * .04) calc(var(--w) * .015); direction: rtl; -webkit-user-select: none; user-select: none; }
+/* the words, ayah numbers and basmalah can be selected and copied (quotecopy.js, 24 Oct 2026); headings, frames, margins and
+   hidden words cannot */
+/* (since 26 Oct 2026 selected a whole word at a time by wordselect.js, never by the browser: its selection slipped between the
+   justified words) */
+.mpage { -webkit-touch-callout: none; }
+.mpage .w.wsel { background-image: linear-gradient(rgba(46, 125, 210, .3), rgba(46, 125, 210, .3)); box-shadow: 0 0 0 1.5px rgba(46, 125, 210, .3); border-radius: 2px; }
+.wsel-h { position: fixed; z-index: 45; width: 26px; height: 30px; margin-left: -13px; touch-action: none; cursor: grab; }
+.wsel-h::before { content: ""; position: absolute; left: 6px; top: 4px; width: 14px; height: 14px; border-radius: 0 50% 50% 50%; background: #2e7dd2; transform: rotate(45deg); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.wsel-h::after { content: ""; position: absolute; left: 12px; top: -6px; width: 2px; height: 12px; background: #2e7dd2; }
+.wsel-bar { position: fixed; z-index: 46; display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3); flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); }
+.wsel-bar button { border: 0; background: transparent; color: var(--bg); font: inherit; font-size: var(--fs-s); padding: 8px 12px; border-radius: 8px; cursor: pointer; min-height: 36px; }
+.wsel-bar button:active { background: rgba(255,255,255,.15); }
+.wsel-bar button.ic { padding: 8px 10px; min-width: 36px; }
+.wsel-bar button.busy::before, .btn.busy::before { content: ""; display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: wspin .7s linear infinite; vertical-align: -2px; }
+@keyframes wspin { to { transform: rotate(360deg); } }
+/* right or left page of the open book (the user, 18 Oct 2026): the binding shades the inner edge (left of a right-hand page,
+   right of a left-hand page) and the page edges stack on the outer side, so a single page still shows which side it is */
+.mpage.side-r { border-radius: 2px 6px 6px 2px; box-shadow: var(--shadow), 2px 0 0 -0.5px #d8d2c2, 4px 1px 0 -1px #c9c2b0, 6px 2px 0 -1.5px #b9b19c; }
+.mpage.side-l { border-radius: 6px 2px 2px 6px; box-shadow: var(--shadow), -2px 0 0 -0.5px #d8d2c2, -4px 1px 0 -1px #c9c2b0, -6px 2px 0 -1.5px #b9b19c; }
+.mpage.side-r::after, .mpage.side-l::after { content: ""; position: absolute; top: 0; bottom: 0; width: 9%; pointer-events: none; z-index: 2; }
+.mpage.side-r::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.26), rgba(0,0,0,.07) 35%, transparent); }
+.mpage.side-l::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.26), rgba(0,0,0,.07) 35%, transparent); }
+body[data-theme="dark"] .mpage.side-r::after { background: linear-gradient(to right, rgba(0,0,0,.6), transparent); }
+body[data-theme="dark"] .mpage.side-l::after { background: linear-gradient(to left, rgba(0,0,0,.6), transparent); }
+/* the printed page: double rule round the text block, a thin rule under every row */
+.mpage .frame { border: calc(var(--w) * .006) double var(--ink); outline: 1px solid var(--ink); outline-offset: calc(var(--w) * .006); padding: 0 calc(var(--w) * .012); margin: calc(var(--w) * .008); }
+.ml { display: flex; align-items: center; justify-content: center; height: var(--lh); white-space: nowrap; overflow: visible; border-bottom: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); }
+.ml:last-child { border-bottom: 0; }
+/* the print cuts a deep tail (ح ج خ ع at the end of a word) at the rule under its row instead of letting it cross into the
+   row below (the user, 18 Oct 2026); marks above the row may still rise over the rule above */
+.mpage.print .ml:not(.surah) { clip-path: inset(-60% -6% 0 -6%); }
+.mi { display: flex; align-items: center; justify-content: space-between; gap: .16em; transform-origin: center; flex: none; }
+.ml.c .mi { justify-content: center; gap: .3em; }
+.ml.blank { justify-content: center; }
+/* no text-stroke on the words: a stroke is drawn round each letter and cuts the joins between letters (10 Oct 2026) */
+.w.wq { padding-left: .28em; }
+.phdr, .pftr { display: flex; justify-content: space-between; align-items: baseline; direction: rtl; font-family: var(--qfont), serif; font-size: calc(var(--lh) * .38); line-height: 1.5; padding: 0 calc(var(--w) * .01); color: var(--ink); }
+.phdr .pg { font-size: 1.7em; font-weight: 700; line-height: 1; }
+.pftr .pl { direction: ltr; font-family: system-ui, sans-serif; font-size: .55em; color: var(--muted); }
+.pftr .cw { min-width: 4em; text-align: left; }
+.w { display: inline-block; font-family: var(--qfont); font-size: var(--fs); line-height: 1; padding: 0; border-radius: .18em; cursor: pointer; position: relative; transition: background-color .15s; }
+.w.end { color: inherit; }
+/* two words the print writes as one (4:91 / 23:44 كُلَّمَا, 26:92 اَیْنَمَا; tools/print_apart_taj13.tsv, 5ch): one flex item, no gap,
+   the letters joined across the two words by a zero-width joiner; each word keeps its own span, location and state */
+.jw { display: inline-flex; flex: none; align-items: center; direction: rtl; gap: 0; }
+.jw > .w.jl { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.jw > .w.jn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.jw > .w.jl::after, .jw > .w.jn::before { content: '\200D'; }
+.mpage.font-dk .w.end, .mpage.font-kfgqpc .w.end { font-family: var(--qfont); }
+.mpage.font-dk .w { font-feature-settings: "calt", "liga"; }
+/* letter shapes the print draws in listed words only (mushaf.js GLYPH_FORMS, tools/print_glyphs_taj13.tsv; the patched font's
+   stylistic set, tools/patch_font.py): ss02 the final م on a straight stem */
+.mpage .w.gf-meem { font-feature-settings: "ss02"; }
+.w:hover { background: rgba(0,0,0,.05); }
+/* recitation states */
+.w.s-correct { color: var(--ok); }
+.w.s-heard { color: color-mix(in srgb, var(--ok) 55%, var(--ink)); }
+/* the ayah being recited: a light gray (the user, 17 Dec 2026: "make the highlight while you're reading just a light gray"; it was
+   gold), one token --hl-ayah for every look */
+:root { --hl-ayah: rgba(0,0,0,.07); }
+body[data-theme="dark"] { --hl-ayah: rgba(255,255,255,.10); }
+.w.s-ayah { background: var(--hl-ayah); box-shadow: 0 0 0 .06em var(--hl-ayah); }
+.w.s-current { background: rgba(45,95,168,.15); }
+/* line highlight (default): one band per row behind the ayah being recited or played, no tint on the words themselves */
+.ml { position: relative; isolation: isolate; }
+.hl-band { position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none; border-radius: 0; } /* drawBands sets its box: rule to rule, frame to frame where the ayah reaches the row's ends (17 Dec 2026) */
+.mpage.scan .hl-band { z-index: 1; mix-blend-mode: multiply; }
+.hl-band.hb-ayah { background: var(--hl-ayah); }
+.hl-band.hb-current { background: rgba(45,95,168,.20); }
+body.hl-line .w.s-ayah, body.hl-line .mpage.scan .w.s-ayah, body.hl-line .w.s-current { background: transparent; box-shadow: none; }
+/* hlStyle 'none' (the user, 19 Dec 2026: no highlight while reciting / listening): no tint behind the words, no bands */
+body.hl-none .w.s-ayah, body.hl-none .mpage.scan .w.s-ayah, body.hl-none .w.s-current, body.hl-none .mpage:not(.tajweed) .ml.juz-row .w.s-ayah, body.hl-none .mpage:not(.tajweed) .ml.juz-row .w.s-current { background: transparent !important; box-shadow: none !important; }
+body.hl-none .hl-band { display: none; }
+.w.s-reported { background: rgba(179,38,30,.22); text-decoration: underline var(--bad); }
+.w.u-marked { outline: 2px solid var(--bad); outline-offset: 1px; }
+/* mistake categories (the user, 21 Oct 2026; server/recite/categories.js): a marked word's outline by its group,
+   A extra = amber dashed, B wrong = red, C missed = red dotted */
+.w.u-marked[data-cat="A"] { outline: 2px dashed var(--warn); }
+.w.u-marked[data-cat="C"] { outline-style: dotted; }
+/* C1, a letter not heard: only that letter is marked, the rest of the word stays plain */
+.w.s-letter { background: transparent; }
+/* the letters' own ink coloured; the tint and the line under them are .lt-ink, drawn from the letters' measured ink
+   (mistakes.js inkBox), never a background or underline on the piece's box (24:7 عَلَیْهِ, 2 Nov 2026, ARCHITECTURE 5bx) */
+.w .lt-miss { color: var(--bad); }
+.w .lt-ink { position: absolute; display: block; pointer-events: none; border-radius: .08em; background: rgba(179,38,30,.20);
+  box-shadow: inset 0 -.07em 0 var(--bad); }
+.w .lt-miss.lt-lig { color: inherit; } /* inside a ligature the colour is drawn on .lt-paint, over the letter's share only */
+.w .lt-paint { position: absolute; display: block; pointer-events: none; }
+.mpage.scan .w.s-letter { box-shadow: inset 0 -3px 0 var(--bad); }
+.w.lt-unsure .lt-miss { color: var(--unsure); }
+.w.lt-unsure .lt-ink { background: rgba(138,138,138,.22); box-shadow: inset 0 -.07em 0 var(--unsure); }
+.mpage.scan .w.s-letter.lt-unsure { box-shadow: inset 0 -3px 0 var(--unsure); }
+body.hide-unsure .w.lt-unsure .lt-miss { color: inherit; }
+body.hide-unsure .w.lt-unsure .lt-ink, body.hide-unsure .w.lt-unsure .lt-paint { display: none; }
+body.hide-unsure .mpage.scan .w.s-letter.lt-unsure { box-shadow: none; }
+.cat-box { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.cat-pick { flex-wrap: wrap; gap: 4px; }
+.lt-pick { direction: rtl; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.lt-pick .btn.lt { font-family: var(--qfont), serif; font-size: 26px; min-width: 44px; min-height: 44px; }
+/* the page check / Mark mistakes box sits above the page in the reader, never over it (the user, 18 Oct 2026: it covered
+   the bottom rows, so a mistake there could not be tapped); the page is fitted below it like below the Recite bar */
+.page-check { position: sticky; top: -8px; z-index: 16; margin: 0 0 6px; width: min(100%, 860px); flex: none; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-s); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.page-check .row { gap: 6px; }
+.w.s-missing { background: rgba(179,38,30,.14); text-decoration: underline dotted var(--bad); }
+.w.s-substituted { background: rgba(179,38,30,.22); }
+.w.s-extra { outline: 2px dashed var(--warn); }
+.w.s-repeated { background: rgba(178,106,0,.18); }
+.w.s-order { background: rgba(178,106,0,.18); text-decoration: underline wavy var(--warn); }
+.w.s-tashkeel { background: rgba(45,95,168,.18); text-decoration: underline var(--info); }
+.w.s-hint { color: var(--hint); background: rgba(122,79,179,.12); }
+.w.s-uncertain { background: rgba(138,138,138,.18); }
+/* a mistake recited right afterwards stays marked, in orange (still wrong = red, the states above) */
+.w.s-fixed { background: rgba(240,140,0,.30); text-decoration: underline var(--warn); }
+/* D, corrected at once (align.js selfFix): orange like put right, with a red dotted underline: it counts as a mistake */
+.w.s-corrected { background: rgba(240,140,0,.30); text-decoration: underline dotted var(--bad); }
+.mpage.scan .w.s-corrected { background: rgba(240,140,0,.30); color: transparent; text-decoration: none; box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.scan .w.s-fixed { background: rgba(240,140,0,.30); color: transparent; text-decoration: none; box-shadow: inset 0 -3px 0 var(--warn); }
+/* Gray off (Settings, or the Recite bar): unsure / not-heard words are left plain */
+body.hide-unsure .w.s-uncertain { background: transparent; }
+/* memorisation: hidden words keep their box and position */
+.w.hidden-w { color: transparent !important; background: transparent !important; box-shadow: none !important; text-decoration: none; } /* clear paper, no gray box (the user, 17 Dec 2026) */
+/* nothing of a hidden word paints (the user, 25 Oct 2026: the words were readable in white through the grey): not the paper
+   halo round the letters (--halo text-shadow, 5ad), not its tajweed colours, a marked letter, an outline or a pseudo-element.
+   The word keeps its box, so the rows do not move. A peek shows it for 3 s. */
+.w.hidden-w, .w.hidden-w *, .w.hidden-w::before, .w.hidden-w::after, .w.hidden-w *::before, .w.hidden-w *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; -webkit-text-stroke: 0 transparent !important; text-decoration: none !important; }
+.w.hidden-w * { background: none !important; box-shadow: none !important; }
+.w.hidden-w.peek, .w.hidden-w.peek * { color: var(--hint) !important; -webkit-text-fill-color: var(--hint) !important; }
+.w.peek { color: var(--hint) !important; background: transparent; }
+.mpage.hide-numbers .w.end { visibility: hidden; }
+/* surah header and basmallah */
+.ml.surah { justify-content: center; }
+.surah-hdr { display: flex; align-items: center; justify-content: space-between; gap: .6em; width: calc(var(--w) * .82); max-width: 100%; overflow: hidden; white-space: nowrap; box-sizing: border-box; height: calc(var(--lh) * .82); border: 3px double var(--ink); border-radius: .3em; padding: 0 .6em; font-family: var(--qfont), serif; font-size: calc(var(--fs) * .9); line-height: 1; }
+.surah-hdr .sn { font-weight: 600; }
+.surah-hdr .si { font-size: .55em; }
+.ml.basmallah { justify-content: center; }
+.ml.basmallah .w { cursor: default; }
+
+/* ---- screens, cards, controls (one component set for every screen) ---- */
+.panel { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); overflow: auto; max-width: 920px; width: 100%; margin: 0 auto; }
+.panel h1 { font-size: 24px; font-weight: 650; letter-spacing: -.01em; margin: 4px 0 14px; }
+.panel h2 { font-size: 16.5px; font-weight: 620; margin: 18px 0 8px; }
+/* a screen's title block: the name and one line on what it is for */
+.ph { margin: 2px 0 14px; } .ph h1 { margin: 0; } .ph > .muted, .ph div > .muted { margin: 3px 0 0; }
+.panel h3, .sheet-card h3 { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 1px rgba(40,30,10,.03); }
+.card > h2:first-child { margin-top: 0; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .row.nowrap { flex-wrap: nowrap; }
+.btn { height: 40px; padding: 0 15px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 500; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line-2)); }
+.btn:active { transform: translateY(.5px); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; white-space: nowrap; vertical-align: middle; } a.btn.primary { color: var(--accent-ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); box-shadow: 0 1px 2px rgba(15,61,46,.25); }
+.btn.primary:hover { background: var(--accent-2); }
+.btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line-2)); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.sm { height: 32px; padding: 0 11px; font-size: var(--fs-s); border-radius: 9px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn svg.ic { width: 17px; height: 17px; }
+input, select, textarea { font: inherit; height: var(--ctl); padding: 0 11px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); min-width: 0; max-width: 100%; }
+select { padding-right: 30px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b6250' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; }
+select.sm, input.sm { height: 32px; font-size: var(--fs-s); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-3) 22%, transparent); }
+input[type=checkbox], input[type=radio] { height: auto; accent-color: var(--accent); width: 18px; height: 18px; }
+input[type=range] { height: 28px; padding: 0; border: 0; background: transparent; accent-color: var(--accent); width: 100%; }
+textarea { height: auto; padding: 8px 11px; }
+label.f { display: flex; flex-direction: column; gap: 5px; font-size: var(--fs-s); color: var(--muted); min-width: 0; }
+label.f > input, label.f > select { color: var(--ink); }
+label.chk { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: 11px; font-size: 11.5px; font-weight: 550; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--muted); white-space: nowrap; }
+.tag.ok { background: rgba(31,122,63,.13); color: var(--ok); } .tag.bad { background: rgba(179,38,30,.12); color: var(--bad); } .tag.warn { background: rgba(178,106,0,.13); color: var(--warn); }
+.tag.unsure { background: rgba(138,138,138,.22); color: var(--ink); } .tag.fixed { background: rgba(240,140,0,.2); color: var(--warn); } .tag.hint { background: rgba(122,79,179,.14); color: var(--hint); } .tag.gold { background: var(--gold-soft); color: var(--gold); }
+/* Recite bar counters (24 Oct 2026): one per kind, each a button that lists its words */
+button.tag.ct { border: 0; font: inherit; font-size: 12px; height: 24px; cursor: pointer; }
+button.tag.ct:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+#rb-score { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.ct-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .ct-tabs .btn { flex: none; }
+table.ct-t td { vertical-align: middle; }
+.w.flash { animation: wflash .65s ease-in-out 4; border-radius: 4px; }
+@keyframes wflash { 50% { box-shadow: 0 0 0 .18em var(--info); } }
+.muted { color: var(--muted); font-size: var(--fs-s); }
+.ar { direction: rtl; font-family: var(--qfont), serif; font-size: 22px; line-height: 1.9; }
+/* wide tables scroll inside their card, never the screen */
+table.t { width: 100%; border-collapse: collapse; font-size: var(--fs-s); } table.t th, table.t td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+table.t tr:last-child td { border-bottom: 0; }
+.panel table.t, .sheet-card table.t { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.panel table.t > tbody, .sheet-card table.t > tbody { display: table; width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+/* sheets: a card rising from the bottom on a phone, centred on a wide screen */
+.sheet { position: fixed; inset: 0; background: rgba(12,16,14,.42); z-index: 40; display: flex; align-items: flex-end; justify-content: center; animation: fade-in .15s ease-out; }
+.sheet-card { background: var(--surface); color: var(--ink); width: 100%; max-width: 640px; max-height: 88dvh; overflow: auto; border-radius: 22px 22px 0 0; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: var(--shadow-l); animation: rise .2s cubic-bezier(.2,.7,.25,1); }
+.sheet-card::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 0 auto 8px; }
+.sheet-card h2 { font-size: 18px; font-weight: 650; margin: 6px 0 10px; }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet-h h2 { margin: 2px 0 6px; } .sheet-h .ib { color: var(--muted); width: 36px; height: 36px; }
+.sheet-actions { margin-top: 12px; }
+@keyframes rise { from { transform: translateY(24px); opacity: .4; } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (min-width: 700px) { .sheet { align-items: center; } .sheet-card { border-radius: 20px; } .sheet-card::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-card { animation: none; } }
+/* segmented choice, tiles and numbers (sheets and settings) */
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.seg button { flex: 1 0 auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 550; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button.on, .seg button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg button svg.ic { width: 16px; height: 16px; }
+.seg-l { font-size: 12.5px; color: var(--muted); margin: 14px 0 6px; font-weight: 550; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 70px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 12px; text-align: center; line-height: 1.2; }
+.tile svg.ic { width: 22px; height: 22px; color: var(--accent); }
+body[data-theme="dark"] .tile svg.ic { color: var(--accent-3); }
+.tile:hover { background: var(--accent-soft); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 2px 0 8px; }
+.stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat span { font-size: 11.5px; color: var(--muted); }
+.sheet-state { margin: 0 0 10px; }
+.nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .nav-grid .span2 { grid-column: 1 / -1; }
+.nav-grid input, .nav-grid select { width: 100%; } .nav-grid .row input { flex: 1; }
+@media (max-width: 380px) { .nav-grid { grid-template-columns: 1fr; } }
+.toast { position: fixed; left: 50%; top: calc(var(--toast-top, 0px) + 8px + env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%); z-index: 50; pointer-events: none;
+  max-width: min(88vw, 440px); width: max-content; box-sizing: border-box; padding: 6px 14px; border-radius: 16px; text-align: center; font-size: 13px; line-height: 1.3;
+  background: color-mix(in srgb, var(--ink) 78%, transparent); color: var(--bg); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; animation: toast-in .16s ease-out; }
+.toast[hidden] { display: none; }
+.toast.out { opacity: 0; transform: translate(-50%, -6px); transition: opacity .18s, transform .18s; }
+/* Focus view / full screen: over the header line at the very top, smaller and lighter (the words and the margin buttons stay clear) */
+body.fs-page .toast { top: calc(var(--toast-top, 0px) + 2px + env(safe-area-inset-top)); padding: 3px 12px; font-size: 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 70%, transparent); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+/* the menu: a compact list, an icon, the name and one quiet line each */
+.drawer { position: fixed; inset: 0; z-index: 30; background: rgba(12,16,14,.38); animation: fade-in .15s ease-out; }
+.drawer-nav { width: min(300px, 86vw); height: 100%; background: var(--surface); padding: calc(8px + env(safe-area-inset-top)) 8px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 1px; overflow: auto; box-shadow: var(--shadow-l); animation: slide-in .2s cubic-bezier(.2,.7,.25,1); }
+@keyframes slide-in { from { transform: translateX(-24px); opacity: .5; } }
+.dr-head { display: flex; align-items: center; gap: 10px; padding: 6px 6px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.dr-logo { width: 36px; height: 36px; border-radius: 10px; background: var(--hdr); color: var(--gold-2); display: grid; place-items: center; } .dr-logo svg.ic { width: 21px; height: 21px; }
+.dr-title { flex: 1; font-size: 18px; font-weight: 700; line-height: 1.1; } .dr-title small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.dr-close { color: var(--muted); }
+.dr-sec { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 3px; }
+.dr-sec:empty { padding: 4px 0; border-top: 1px solid var(--line); margin: 6px 6px 2px; }
+.drawer-nav a { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 14.5px; font-weight: 550; min-height: 42px; }
+.drawer-nav a svg.ic { width: 20px; height: 20px; color: var(--accent); }
+body[data-theme="dark"] .drawer-nav a svg.ic { color: var(--accent-3); }
+.drawer-nav a span { min-width: 0; } .drawer-nav a small { display: block; font-size: 11.5px; font-weight: 450; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-nav a:hover { background: var(--accent-soft); }
+.drawer-nav a[aria-current="page"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--gold); }
+@media (max-height: 560px) { .drawer-nav a small { display: none; } .drawer-nav a { min-height: 36px; padding: 4px 10px; } .dr-sec { padding-top: 6px; } }
+.heat { display: grid; grid-template-columns: repeat(auto-fill, 12px); gap: 3px; }
+.heat i { width: 12px; height: 12px; border-radius: 3px; background: rgba(0,0,0,.08); display: block; }
+.heat i.l1 { background: #b7dfc3; } .heat i.l2 { background: #6fbf8a; } .heat i.l3 { background: #2f9e74; } .heat i.l4 { background: #0f3d2e; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: var(--fs-s); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; background: var(--c); }
+.word-panel .big { font-family: var(--qfont), serif; font-size: 34px; direction: rtl; text-align: center; line-height: 1.6; }
+.ayah-ctx { font-family: var(--qfont), serif; direction: rtl; font-size: 24px; line-height: 2; text-align: right; }
+.ayah-ctx .hl { background: rgba(179,38,30,.2); border-radius: 4px; }
+/* mistake panel: the ayah and the similar verse as snippets of the page (ARCHITECTURE.md 5cj). No text selection or callout anywhere in
+   the panel: a tap or hold on its words opened Android Chrome's Touch to Search / define card over the buttons (the user, 7 Nov 2026). */
+.mistake-panel, .mistake-panel * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.wp-sl { margin: 10px 0 4px; }
+.snip-box { display: flex; flex-direction: column; gap: 6px; max-height: min(34dvh, 320px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.snip { display: block; width: 100%; flex: none; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); cursor: pointer; overflow: hidden; }
+.snip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.snip-win { display: block; position: relative; overflow: hidden; }
+.snip-pg { display: block; }
+.snip .mpage { box-shadow: none; border-radius: 0; margin: 0 auto; }
+.snip-lab { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); padding: 3px 8px; background: var(--surface); border-top: 1px solid var(--line); }
+.snip .w.snip-bad, .snip .w.snip-said { background: color-mix(in srgb, var(--bad) 26%, transparent); box-shadow: inset 0 -2px 0 var(--bad); border-radius: 3px; }
+.snip .ml .w:not(.snip-own) { opacity: .4; }
+.snip .w.snip-diff { background: color-mix(in srgb, var(--warn) 26%, transparent); border-radius: 3px; }
+.wp-actions { position: sticky; bottom: 0; z-index: 2; margin: 8px -16px 0; padding: 8px 16px; gap: 6px; background: var(--surface); box-shadow: 0 -8px 10px -8px rgba(0,0,0,.25); }
+.wp-more { margin-top: 6px; gap: 6px; }
+.pagegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; }
+.pagegrid button { height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: var(--fs-s); cursor: pointer; }
+.pagegrid button.memorised { background: rgba(31,122,63,.2); } .pagegrid button.learning { background: rgba(45,95,168,.18); } .pagegrid button.needs_attention { background: rgba(179,38,30,.2); } .pagegrid button.revising { background: rgba(178,106,0,.2); }
+.q-list .q { padding: 8px; border-bottom: 1px solid var(--line); }
+.status-bar { display: flex; gap: 10px; align-items: center; font-size: var(--fs-s); color: var(--muted); padding: 6px 0; flex-wrap: wrap; }
+/* the Recite bar sits below the page, just above the bottom bar (21 Oct 2026: no bar over the page any more): state on one
+   line, the tools on one row that scrolls sideways, so the bar keeps its height and the page above it stays put. The
+   Memorise, Listen and Test rows sit in the same tray (redesign 27 Oct 2026), never above the page. */
+.tray { background: var(--dock-bg); }
+.tray:empty { display: none; }
+.tray > .card { margin: 0; width: 100%; border-radius: 0; border: 0; border-top: 1px solid var(--line); box-shadow: none; box-sizing: border-box; background: var(--dock-bg); }
+.tray > .status-bar { padding: 0 10px; gap: 6px 8px; min-height: var(--strip, 40px); color: var(--ink); }
+.tray > .status-bar:not(.recite-bar) { height: var(--strip, 40px); }
+.tray > .status-bar:not(.recite-bar) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tray > .status-bar > * { flex: none; }
+/* only one row at a time: while Recite runs its bar has the row (Hidden mode's choices are under More) */
+.tray:has(#recite-bar) > .memo-bar { display: none; }
+.memo-bar .mb-k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.memo-bar select { max-width: 40vw; }
+@media (max-width: 400px) { .memo-bar .mb-k { display: none; } }
+.memo-bar .mb-end { margin-left: auto; display: inline-flex; gap: 6px; }
+.recite-bar { flex: none; padding: 4px 10px; gap: 4px 8px; }
+.recite-bar .rb-tools { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+/* slim by default (the user, 26 Oct 2026: "it should not be busy"): one row of --strip height; the details (rb-d) only behind ⋯
+   or in Expert mode. The whole-page fit keeps --strip free while reading too (app.js readerBox), so Recite never shrinks the page */
+.dock { --strip: 40px; }
+.recite-bar:not(.open) { flex-wrap: nowrap; height: var(--strip); padding-block: 0; overflow: hidden; }
+.recite-bar:not(.open) .rb-d { display: none !important; }
+.recite-bar .rb-sum, .recite-bar .rb-pg, .recite-bar .rb-fix { flex: none; height: 26px; border-radius: 13px; padding: 0 10px; font-size: 12.5px; font-weight: 650; display: inline-flex; align-items: center; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.recite-bar .rb-sum.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 30%, var(--line)); }
+.recite-bar .rb-pg { font-variant-numeric: tabular-nums; font-weight: 550; }
+/* put right (orange) right beside the mistakes chip (the user, 29 Oct 2026), compact: the strip stays one row (5ar) */
+.recite-bar .rb-fix { padding: 0 8px; margin-inline-start: -2px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.recite-bar .rb-fix.fixed { color: var(--warn); background: rgba(240,140,0,.14); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+.recite-bar .rb-state { flex: 1 1 0; font-size: 12px; color: var(--muted); }
+.recite-bar.open .rb-state { flex-basis: 30%; }
+.recite-bar .rb-slot:empty { display: none; } .recite-bar .rb-slot { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.recite-bar .rb-slot .tag { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); cursor: pointer; font: inherit; font-size: 12px; height: 26px; }
+.recite-bar .rb-more { flex: none; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 15px; font-size: 16px; }
+.recite-bar #rb-next { flex: none; }
+/* the bottom bar's ‹ reveals the next word in Hidden mode: the bar's own 👁 Next word is not needed twice */
+body.hiding .recite-bar #rb-next { display: none; }
+.recite-bar.open { padding-block: 6px; }
+.recite-bar.open #rb-score { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 4px; }
+/* "Go to where you are reciting" takes the state line's place in the slim row; a choice of places (#rb-cands) opens the row */
+.recite-bar:not(.open) .follow-btn { order: 0; flex: 1 1 0; min-width: 0; padding: 5px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recite-bar:has(.follow-btn) .rb-state { display: none; }
+.recite-bar .follow-btn { order: 1; } .recite-bar .rb-more, .recite-bar #rb-next, .recite-bar .rb-slot { order: 2; } .recite-bar .rb-d { order: 3; }
+.recite-bar:not(.open):has(#rb-cands) { height: auto; flex-wrap: wrap; padding-block: 4px; }
+#rb-cands { order: 3; flex: 1 0 100%; }
+.recite-bar .rb-tools .btn { flex: none; }
+.tray .page-check { position: static; padding: 8px 12px; }
+.page-check { background: var(--surface); }
+/* the Recite button and its ■ Stop are one control: Stop shows joined to it while a session runs */
+.go-wrap { flex: 1.2; display: flex; min-width: 0; border-radius: 12px; } .go-wrap.on { flex: 2; }
+.go-wrap .nb { flex: 1; }
+/* one tint for the whole control, no line between Pause and Stop (the user, 21 Oct 2026: "a thin line on the pause button":
+   the divider and the button's own tint box inside the control's tint showed as a line) */
+.go-wrap .nb, .go-wrap .nb:hover, .go-wrap .nb[aria-pressed="true"] { background: transparent; }
+.go-wrap.on, .go-wrap:hover { background: var(--accent-soft); }
+.go-wrap .go-stop { flex: 0 0 auto; min-width: 52px; color: var(--bad); border: 0; border-radius: 0 12px 12px 0; }
+.go-wrap .go-stop[hidden] { display: none; }
+body.dock-minimal .go-wrap, body.dock-minimal .go-wrap.on, body.dock-minimal .go-wrap:hover { background: transparent; }
+body.dock-minimal .go-wrap .nb { flex: none; border: 1.25px solid var(--dock-line); }
+/* the state line never wraps, so the bar keeps its height and the page under it stays put */
+#rb-state { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.btn[aria-pressed="false"]#rb-gray { opacity: .7; }
+.recite-bar .follow-btn { position: static; max-width: 100%; animation: none; }
+.fab { width: 56px; height: 56px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.28); transition: transform .12s, background .2s; -webkit-tap-highlight-color: transparent; }
+.fab:active { transform: scale(.92); }
+.fab svg { width: 26px; height: 26px; fill: currentColor; }
+.fab.small { width: 44px; height: 44px; background: var(--paper); color: var(--bad); border: 1px solid var(--line); }
+.fab.small svg { width: 18px; height: 18px; }
+.fab[hidden] { display: none; }
+.fab .i-pause { display: none; }
+.fab[data-state="live"] { background: var(--bad); }
+.fab[data-state="live"] .i-play { display: none; } .fab[data-state="live"] .i-pause { display: inline; }
+/* the reader turned the page themselves: a way back to where the app hears them */
+.follow-btn { position: fixed; left: 14px; bottom: calc(var(--dock-h, 76px) + 10px); z-index: 25; max-width: calc(100vw - 150px); border: 0; border-radius: 22px; padding: 10px 14px; background: var(--ink); color: var(--bg); font-size: var(--fs-s); box-shadow: 0 4px 14px rgba(0,0,0,.28); cursor: pointer; animation: pop-in .2s ease-out; }
+@keyframes pop-in { from { transform: translateY(12px); opacity: 0; } }
+.spread { will-change: transform; transform-origin: center; }
+
+/* pages from a page font traced from the print (mushaf.js renderPageFont, ARCHITECTURE 5co): a word is a span over its columns of
+   its row; its glyph an <i class="pfg"> inside, 1em = the page's width (cqw of .pfwrap), drawn from its corner and taking no
+   taps; the ink takes the word states' colours. The span's own size is about the typeset text's (5.6 % of the page's width), so
+   states sized in em (the teacher's .s-say line, the Words-style halo) look as on the typeset page; states drawn as a line under
+   the text use a line along the foot of the span (text-decoration does not reach the glyph), as on the scan pages */
+.mpage.pagefont { padding: 0; overflow: hidden; background: var(--paper); }
+.pfwrap { position: relative; width: 100%; container-type: inline-size; color: var(--ink); }
+.pfbox { position: relative; width: 100%; overflow: hidden; container-type: inline-size; } /* the standard page shape (mushaf.js PF_PAGE) */
+.pfbox > .pfwrap.placed { position: absolute; }
+/* an opening page's room beside its ornament (ornaments.js openFillSvg) and the print's double frame round it, as on every page */
+.pfbox > .pf-openfill { position: absolute; box-sizing: border-box; pointer-events: none; color: var(--ink); outline: .5cqw double var(--ink); outline-offset: .3cqw; }
+.pfbox > .pf-openfill > svg { width: 100%; height: 100%; }
+.pfwrap > .w { position: absolute; display: block; padding: 0; margin: 0; overflow: visible; font-size: 5.6cqw; line-height: 1; border-radius: 3px; cursor: pointer; -webkit-text-stroke: 0; }
+.pfwrap .pfg, .pfwrap > .pf-decor { font-size: 100cqw; line-height: 1em; white-space: pre; font-style: normal; }
+.pfwrap > .pf-frame { position: absolute; box-sizing: border-box; pointer-events: none; outline: .6cqw double var(--ink); outline-offset: .05cqw; box-shadow: 0 0 0 1.25cqw var(--paper), 0 0 0 calc(1.25cqw + 1px) var(--ink); }
+.pfwrap > .pf-frame > .pf-rule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); }
+.pfwrap .pfg { position: absolute; display: block; height: 0; overflow: visible; pointer-events: none; user-select: none; } /* no box an em tall under the ink */
+.pfwrap > .w.end, .pfwrap > .w.waw { z-index: 1; } /* an ayah circle or a carried و stands in its neighbours' tails: it takes its own taps */
+.pfwrap > .pf-decor { position: absolute; display: block; left: 0; top: 0; width: 0; height: 0; pointer-events: none; user-select: none; }
+/* a page font's words, headings and basmalahs as text for screen readers, never seen (mushaf.js renderPageFont) */
+.pfwrap .pft { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; font-size: 12px; }
+.mpage.pagefont .hl-band { z-index: 0; }
+.mpage.pagefont.hide-numbers .w.end { color: transparent; }
+.mpage.pagefont .w.s-missing { text-decoration: none; box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.pagefont .w.s-order { text-decoration: none; box-shadow: inset 0 -3px 0 var(--warn); }
+.mpage.pagefont .w.s-tashkeel { text-decoration: none; box-shadow: inset 0 -3px 0 var(--info); }
+.mpage.pagefont .w.s-fixed { text-decoration: none; box-shadow: inset 0 -3px 0 var(--warn); }
+.mpage.pagefont .w.s-corrected { text-decoration: none; box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.pagefont .w.s-reported { text-decoration: none; box-shadow: inset 0 -3px 0 var(--bad); }
+/* C1: no letter of a traced word can be picked out (one glyph): the word gets the line, as on the scan pages */
+.mpage.pagefont .w.s-letter { box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.pagefont .w.s-letter.lt-unsure { box-shadow: inset 0 -3px 0 var(--unsure); }
+body.hide-unsure .mpage.pagefont .w.s-letter.lt-unsure { box-shadow: none; }
+/* a hidden word paints nothing (its box only), whatever state it has: no mistake line under it */
+.mpage.pagefont .w.hidden-w { box-shadow: none !important; text-decoration: none; }
+/* the mistake panel's snippet: the other ayahs' words dimmed as on the typeset page (snippet.js) */
+.snip .pfwrap > .w:not(.snip-own) { opacity: .4; }
+
+/* printed page scans: the picture with invisible word spans over it; states show as tints, hiding covers the word */
+.mpage.scan { padding: 0; overflow: hidden; background: #fff; }
+.scanwrap { position: relative; width: 100%; }
+.scanwrap img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.mpage.scan .w { position: absolute; display: block; padding: 0; border-radius: 3px; color: transparent; font-size: 0; -webkit-text-stroke: 0; }
+.mpage.scan .w:hover { background: rgba(0,0,0,.06); }
+.mpage.scan .w.s-ayah { background: var(--hl-ayah); }
+.mpage.scan .w.s-correct { background: rgba(31,138,76,.20); color: transparent; }
+.mpage.scan .w.s-hint { background: rgba(122,79,179,.20); color: transparent; }
+.mpage.scan .w.s-missing { background: rgba(179,38,30,.22); text-decoration: none; box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.scan .w.s-order { text-decoration: none; box-shadow: inset 0 -3px 0 var(--warn); }
+.mpage.scan .w.s-tashkeel { text-decoration: none; box-shadow: inset 0 -3px 0 var(--info); }
+.mpage.scan .w.hidden-w { background: #fff !important; box-shadow: none; }
+.mpage.scan .w.peek { background: transparent !important; }
+.mpage.scan.hide-numbers .w.end { visibility: visible; background: #fff; }
+
+/* QUL Qudratullah look: one plain border, no row rules or header/footer, rows justified by spacing only */
+.mpage.qul .frame { border: 2px solid var(--ink); outline: 0; margin: calc(var(--w) * .01); padding: 0 calc(var(--w) * .015); --fpad: calc(var(--w) * .015); }
+.mpage.qul .ml { border-bottom: 0; }
+.mpage.qul .phdr, .mpage.qul .pftr { display: none; }
+.mpage.qul .w { -webkit-text-stroke: 0; }
+.mpage.qul .w.wq { padding-left: 0; }
+.mpage.qul .w.end:not([class*="s-"]) { color: #1a3fd1; }
+body[data-theme="dark"] .mpage.qul .w.end:not([class*="s-"]) { color: #7f9cff; }
+.mpage.scan .w.s-reported { background: rgba(179,38,30,.22); box-shadow: inset 0 -3px 0 var(--bad); }
+.mpage.scan .w.s-heard { background: rgba(31,138,76,.10); color: transparent; }
+.look-toggle { height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.look-toggle[aria-pressed="true"] { background: rgba(255,255,255,.18); }
+
+/* The printed look (Taj 13-line): white paper, black ink, whatever the app theme (dark keeps its own colours) */
+body:not([data-theme="dark"]) .mpage.print { --paper: #fff; --ink: #111; background: #fff; color: #111; }
+.mpage.print .plain-frame { }
+/* the row rules run from one side of the frame to the other, the writing stops --rpad short of it, as in the print (the user,
+   31 Oct 2026: "the lines should reach right till the border"); words are spaced --wgap of the type size apart (5bm) */
+.mpage.print .frame { padding: 0; --fpad: 0px; }
+.mpage.print .ml { padding: 0 var(--rpad); box-sizing: border-box; }
+.mpage.print .mi { gap: calc(var(--fs) * var(--wgap)); }
+.mpage.print .ml.c .mi { gap: calc(var(--fs) * var(--cgap, .1)); }
+.mpage.print .w.end { font-size: calc(var(--fs) * var(--endsz, 1)); }
+/* a final ج / ح / خ / ع / غ the print cuts: the letter sliced flat --cutc under the line (the font's box ends .72em under
+   it: hhea descent 1475 / 2048), the bowl's bottom left off; a mark below it drawn beside the tail (mushaf.js cutLetter, 5bm) */
+.mpage.print .w .lg { display: inline-block; height: 1px; } /* a gap after an unjoined letter inside a word (mushaf.js fillRow) */
+.mpage.print .w .cut { clip-path: inset(-3em -3em calc(.72em - var(--cutc, .16em)) -3em); }
+.mpage.print .w .cm { display: inline-block; width: 0; position: relative; vertical-align: baseline; }
+.mpage.print .w .cm > span { position: absolute; right: var(--cm-x, -.12em); top: var(--cm-y, -.9em); line-height: 1; white-space: pre; }
+/* a waqf sign after a word sits on the line at mid-row, as printed (mushaf.js lowerWaqf, 5bm) */
+.mpage.print .w .wqs { position: relative; top: .36em; }
+/* the decorated opening pages: interlaced border, arabesque bands above and below the text block */
+.orn-frame { padding: calc(var(--w) * .09); background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23151515%27%20stroke-width%3D%272.4%27%3E%3Cpath%20d%3D%27M0%2018%20Q9%200%2018%2018%20T36%2018%27/%3E%3Cpath%20d%3D%27M0%2018%20Q9%2036%2018%2018%20T36%2018%27/%3E%3Cpath%20d%3D%27M18%200%20Q0%209%2018%2018%20T18%2036%27/%3E%3Cpath%20d%3D%27M18%200%20Q36%209%2018%2018%20T18%2036%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23151515%27%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2718%27%20r%3D%273.2%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%270%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2736%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2736%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E") center / calc(var(--w) * .045) repeat; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; margin: calc(var(--w) * .01) calc(var(--w) * .01); }
+.orn-inner { background: var(--paper); padding: calc(var(--w) * .012); border: 2px solid var(--ink); }
+.orn-frame .frame { margin: 0; border-width: calc(var(--w) * .005); }
+.orn-band { height: calc(var(--w) * .2); background: var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2772%27%20viewBox%3D%270%200%20120%2072%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23151515%27%20stroke-width%3D%272.2%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2736%27%20r%3D%2727%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2736%27%20r%3D%2719%27/%3E%3Cpath%20d%3D%27M60%2017a19%2019%200%200%201%200%2038a10%2010%200%200%201%200-20a5%205%200%200%201%200%2010%27/%3E%3Cpath%20d%3D%27M33%2036%20Q22%206%202%2016%20M87%2036%20Q98%206%20118%2016%20M33%2036%20Q22%2066%202%2056%20M87%2036%20Q98%2066%20118%2056%27/%3E%3Cpath%20d%3D%27M8%2030%20q6%206%200%2012%20M112%2030%20q-6%206%200%2012%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23151515%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2736%27%20r%3D%273.4%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2736%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2736%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%275%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2767%27%20r%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E") center / auto 82% repeat-x; border: 2px solid var(--ink); }
+.orn-band.top { border-bottom: 0; }
+.orn-band.bottom { border-top: 0; }
+.orn-inner .frame { margin: 0; }
+body[data-theme="dark"] .orn-frame, body[data-theme="dark"] .orn-band { filter: invert(1) hue-rotate(180deg); }
+.mpage.opening .surah-hdr { border-radius: 2em; }
+.mpage.opening .surah-hdr { width: calc(var(--w) * .6); }
+/* Tuning and Training mode (16 Oct 2026) */
+.knob { padding: 8px 0; border-top: 1px solid var(--line); } .knob.changed { background: color-mix(in srgb, var(--info) 7%, transparent); }
+.knob-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .knob-v { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+.knob input[type=range] { width: 100%; max-width: 420px; } .knob-help { margin: 4px 0 0; font-size: 13px; }
+.zones { display: flex; height: 46px; border-radius: 8px; overflow: hidden; margin: 8px 0 2px; font-size: 12px; line-height: 1.2; text-align: center; }
+.zone { display: flex; flex-direction: column; justify-content: center; overflow: hidden; white-space: nowrap; min-width: 0; }
+.zone.bad { background: rgba(179,38,30,.18); color: var(--bad); } .zone.unc { background: rgba(138,138,138,.2); } .zone.ok { background: rgba(31,122,63,.18); color: var(--ok); }
+.zones-scale { position: relative; height: 16px; font-size: 11px; color: var(--muted); margin-bottom: 8px; } .zones-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.scroll-x { overflow-x: auto; max-width: 100%; } table.lv td, table.tr-runs td { white-space: nowrap; } table.tr-runs td.nm { white-space: normal; min-width: 8em; } table.tr-runs th, table.lv th { font-size: 12px; }
+table.lv tr.cur td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+table.tr-runs tr[data-i] { cursor: pointer; } table.tr-runs tr.best td { font-weight: 600; } table.tr-runs tr.sel td { background: color-mix(in srgb, var(--info) 12%, transparent); }
+table.tr-runs td.bad, .bad { color: var(--bad); }
+.tr-words { font-size: 26px; line-height: 2.1; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); min-height: 2em; }
+.tr-words .tw { cursor: pointer; padding: 0 .15em; border-radius: .2em; }
+.tr-words .tw.truth { text-decoration: underline 3px var(--warn); text-underline-offset: .35em; }
+.tr-words .tw.s-correct { color: var(--ok); } .tr-words .tw.s-uncertain { background: rgba(138,138,138,.2); } .tr-words .tw.s-not_reached { color: var(--muted); opacity: .6; }
+.tr-words .tw.flag { background: rgba(179,38,30,.2); color: var(--bad); }
+.tr-words .ayah-n { color: var(--muted); font-size: .8em; }
+
+/* ---- labels in the outer margin (18 Oct 2026): juz quarters as printed (الربع / النصف / الثلثة) and the juz name at a juz start ---- */
+.mpage .frame { position: relative; }
+.mlabel { position: absolute; z-index: 3; writing-mode: vertical-rl; font-family: var(--qfont), serif; font-size: calc(var(--lh) * .27); line-height: 1; white-space: nowrap; color: var(--ink); pointer-events: none; }
+.mpage.side-r .mlabel { right: calc(var(--w) * -.056); transform: translateY(-50%); }
+.mpage.side-l .mlabel { left: calc(var(--w) * -.056); transform: translateY(-50%) rotate(180deg); }
+.mlabel.juzname { font-size: calc(var(--lh) * .22); }
+/* a ruku end as printed: in the margin ع with the ruku's number in its surah, its ayahs and its number in the para; over
+   the ayah number a plain ع (the font's own mark is a black badge over the number) */
+.mlabel.ruku { display: flex; align-items: center; gap: .12em; font-size: calc(var(--lh) * .2); }
+/* upright, one under the other: the ruku's number in its surah, ع, its ayahs, its number in the para (the user, 31 Oct 2026:
+   "the ruku Ayn is laying horizontal"; the vertical writing had turned ع on its side) */
+.mlabel.ruku { writing-mode: horizontal-tb; flex-direction: column; gap: 0; line-height: 1.05; }
+.mpage.side-l .mlabel.ruku { transform: translateY(-50%); }
+.mlabel.ruku i, .mlabel.ruku b { display: block; text-align: center; }
+/* a quarter's name stands on the frame's double rule, on paper that cuts the rule, with a small ع at its start (the colour
+   print, 5bm); one that shares its row with a ruku end goes to the inner side, level with the ruku */
+.mpage .mlabel.quarter { background: var(--paper); padding: .25em 0; line-height: 1.1; }
+.mlabel.quarter .qa { font-size: .6em; position: relative; left: .45em; }
+.mpage.side-r .mlabel.quarter { right: calc(var(--w) * -.006); transform: translate(50%, -50%); }
+.mpage.side-l .mlabel.quarter { left: calc(var(--w) * -.006); transform: translate(-50%, -50%) rotate(180deg); }
+.mpage.side-r .mlabel.quarter.inner { right: auto; left: calc(var(--w) * -.006); transform: translate(-50%, -50%) rotate(180deg); }
+.mpage.side-l .mlabel.quarter.inner { left: auto; right: calc(var(--w) * -.006); transform: translate(50%, -50%); }
+/* the ruku ع is the print's whole ع, head and round bowl (the owner, 2 Nov 2026: "The 3yn ... is not full ... Make it exactly
+   like PDF"): feature ss03 of the patched font (tools/patch_font.py RUKU_AYN) is the font's ع before the in-text fixes (the
+   thin tail, the small head of مَتَاعُ), which stay on every word. In the margin: the surah ruku over the ع, the ayahs inside
+   its bowl, the para ruku under it, centred in the outer margin (the print sets it on its outer rule, which stands clear of
+   the words; our frame's rule is next to them, so the margin's middle keeps the mark off the words). */
+.mlabel.ruku i { font-style: normal; font-size: 1.1em; }
+.mpage.side-r .mlabel.ruku { right: calc(var(--w) * -.035); transform: translate(50%, -50%); }
+.mpage.side-l .mlabel.ruku { left: calc(var(--w) * -.035); transform: translate(-50%, -50%); }
+.mlabel.ruku .ra { position: relative; display: block; height: 2.75em; }
+.mlabel.ruku .ra b { display: block; position: relative; left: -.03em; font-weight: normal; font-size: 2.8em; line-height: .87; font-feature-settings: "ss03"; }
+.mlabel.ruku .ra i.n { position: absolute; font-size: .9em; left: 12%; right: 0; top: 60%; transform: translateY(-50%); text-align: center; line-height: 1; }
+.mpage.print .w.end.rk { position: relative; }
+.mpage.print .w.end.rk::after { content: 'ع'; position: absolute; left: 0; right: 0; bottom: 84%; text-align: center; font-size: .5em; line-height: 1; font-feature-settings: "ss03"; }
+/* a mark that crosses a row's rule cuts through it, as on the printed page (the user, 24 Oct 2026: fatha / dhamma
+   merging into the lines): a thin outline of paper around the writing hides the rule under it. Words carrying a
+   recitation or memorisation colour keep no outline (their tint or band must show), nor do rows with a highlight band. */
+.mpage.print { --halo: var(--paper); }
+.mpage.print .ml .w:not([class*=" s-"]) { text-shadow: .035em 0 var(--halo), -.035em 0 var(--halo), 0 .035em var(--halo), 0 -.035em var(--halo), .025em .025em var(--halo), -.025em .025em var(--halo), .025em -.025em var(--halo), -.025em -.025em var(--halo); }
+.mpage.print .ml:has(.hl-band) .w, .mpage.print .ml.juz-row .w { text-shadow: none; }
+
+/* ---- a juz start: the row from the juz's first word set white on black, as in the print ---- */
+/* the band runs the whole row, from one side of the frame to the other (the user, 21 Oct 2026: "the juz highlights must be
+   complete side to side"); --fpad is the frame's side padding */
+.juz-band { position: absolute; top: 0; bottom: 0; left: calc(var(--fpad, var(--w) * .012) * -1); right: calc(var(--fpad, var(--w) * .012) * -1); z-index: -1; background: #111; pointer-events: none; }
+.ml.juz-row .w:not(:is(.s-correct,.s-heard,.s-missing,.s-substituted,.s-order,.s-tashkeel,.s-hint,.s-uncertain,.s-reported,.s-fixed,.s-corrected,.s-repeated,.s-extra)) { color: #fff; }
+body[data-theme="dark"] .juz-band { background: #e8e6df; }
+body[data-theme="dark"] .ml.juz-row .w:not(:is(.s-correct,.s-heard,.s-missing,.s-substituted,.s-order,.s-tashkeel,.s-hint,.s-uncertain,.s-reported,.s-fixed,.s-corrected,.s-repeated,.s-extra)) { color: #111; }
+
+/* ---- surah heading as printed (inter-islam.org 13-line scans): a full-width band of dense decoration in a double rule, the
+   ayah and ruku counts boxed at its ends, the title on a plain rounded panel ---- */
+.mpage.print .surah-hdr { width: calc(var(--w) * .855); height: calc(var(--lh) * .84); border: calc(var(--w) * .005) double var(--ink); border-radius: 0; padding: 0 .25em; gap: .3em;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23151515'%3E%3Cpath d='M0 12L12 0M-3 3L3 -3M9 15L15 9' stroke-width='1.5'/%3E%3Cpath d='M0 0L12 12' stroke-width='.7'/%3E%3Ccircle cx='6' cy='6' r='1.6' stroke-width='.9'/%3E%3C/g%3E%3C/svg%3E") center / calc(var(--lh) * .2) repeat; }
+.mpage.print .surah-hdr .si { background: var(--paper); border: 1.5px solid var(--ink); padding: .15em .4em; font-size: .5em; line-height: 1.2; }
+.mpage.print .surah-hdr .sn { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 1.2em; padding: .05em .9em .15em; line-height: 1.25; }
+body[data-theme="dark"] .mpage.print .surah-hdr { filter: invert(1) hue-rotate(180deg); }
+/* the basmalah has no bracket or rule under it, as in the print (the user, 31 Oct 2026: "remove the line under Bismillah") */
+.mpage.print .ml.basmallah { background: none; }
+.mpage.opening .surah-hdr { width: calc(var(--w) * .6); border-radius: 2em; background-size: calc(var(--lh) * .16); }
+.mpage.opening .surah-hdr .sn { font-size: .9em; }
+
+/* ---- the 13-line colour-coded tajweed print (Settings › Page look, or ⤢ › Layout; the user, 18 Oct 2026) ---- */
+body:not([data-theme="dark"]) .mpage.tajweed { --paper: #fff; --ink: #111; }
+.mpage.tajweed .frame { border: calc(var(--w) * .004) solid #c4732b; outline: 1.5px solid #c4732b; outline-offset: calc(var(--w) * .006); }
+.mpage.tajweed .ml { border-bottom-color: #9d9d9d; }
+.mpage.tajweed .phdr { align-items: center; gap: .4em; color: #222; }
+.mpage.tajweed .phdr .rule { flex: 1; border-top: 1.5px solid #c4732b; height: 0; }
+.mpage.tajweed .phdr .rule.s { display: inline-block; width: 1.4em; flex: none; vertical-align: middle; margin: 0 .3em; }
+.mpage.tajweed .phdr i { font-style: normal; font-family: system-ui, sans-serif; font-size: .8em; }
+.mpage.tajweed .phdr .pg { font-size: 1.1em; font-weight: 400; }
+.mpage.tajweed .pftr .cw, .mpage.tajweed .pftr .mz { visibility: hidden; }
+.mpage.tajweed .surah-hdr { background: linear-gradient(#fffaf0, #fdf0d5); border: calc(var(--w) * .004) solid #b8862b; outline: 1px solid #b8862b; outline-offset: -4px; border-radius: 0; position: relative; padding: 0 2.2em; filter: none; }
+.mpage.tajweed .surah-hdr .si, .mpage.tajweed .surah-hdr .sn { background: none; border: 0; }
+.mpage.tajweed .surah-hdr::before, .mpage.tajweed .surah-hdr::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 0H40L22 20L40 40H0Z' fill='%23d9661f'/%3E%3Cpath d='M0 4H31L16 20L31 36H0Z' fill='%23f6d27a'/%3E%3Cpath d='M4 20C8 12 14 12 16 20C14 28 8 28 4 20Z' fill='%23b8261d'/%3E%3Ccircle cx='9' cy='20' r='2.4' fill='%23246b33'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.mpage.tajweed .surah-hdr::before { right: 0; }
+.mpage.tajweed .surah-hdr::after { left: 0; transform: scaleX(-1); }
+.mpage.tajweed .ml.basmallah { background: none; }
+.mpage.tajweed .juz-band { background: #fbd5b4; }
+.mpage.tajweed .ml.juz-row .w { color: inherit; }
+/* the seven colours of the print's legend (tajweed.js) */
+.tj-ikhfa { color: #0a9ad7; } .tj-ghunna { color: #f5821f; } .tj-ikhfa-meem { color: #e5127d; } .tj-idgham { color: #11833a; }
+.tj-qalqala { color: #e8202a; } .tj-iqlab { color: #2b3990; } .tj-idgham-meem { color: #7cc242; }
+body[data-theme="dark"] .tj-iqlab { color: #8e9cff; } body[data-theme="dark"] .tj-idgham { color: #3fbf6a; }
+/* a word's state colour (heard, mistake...) shows over the tajweed colours */
+.mpage .w:is(.s-correct,.s-heard,.s-missing,.s-substituted,.s-order,.s-tashkeel,.s-hint,.s-uncertain,.s-reported,.s-fixed,.s-corrected,.s-repeated,.s-extra) .tj, .mpage .w.hidden-w .tj { color: inherit; }
+/* opening pages of the colour print: a bright floral border and a gold lattice above and below */
+.mpage.tajweed .orn-frame { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f5e889'/%3E%3Cpath d='M20 4C26 12 26 14 20 20C14 14 14 12 20 4ZM20 36C14 28 14 26 20 20C26 26 26 28 20 36ZM4 20C12 14 14 14 20 20C14 26 12 26 4 20ZM36 20C28 26 26 26 20 20C26 14 28 14 36 20Z' fill='%2342a047'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23d6332a'/%3E%3Ccircle cx='20' cy='20' r='1.8' fill='%23f5e889'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23e05a8a'/%3E%3Ccircle cx='40' cy='0' r='4' fill='%23e05a8a'/%3E%3Ccircle cx='0' cy='40' r='4' fill='%23e05a8a'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23e05a8a'/%3E%3C/svg%3E") 0 0 / calc(var(--w) * .045) repeat; border: 2px solid #c4732b; }
+.mpage.tajweed .orn-inner { border-color: #c4732b; }
+.mpage.tajweed .orn-band { background: #c9a35c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%235b3d12' stroke-width='3'%3E%3Cpath d='M30 4L37 23L56 30L37 37L30 56L23 37L4 30L23 23Z'/%3E%3Cpath d='M30 14L42 18L46 30L42 42L30 46L18 42L14 30L18 18Z'/%3E%3C/g%3E%3Ccircle cx='30' cy='30' r='6' fill='%233a2507'/%3E%3C/svg%3E") center / calc(var(--w) * .1) repeat; border: 2px solid #8a5a1c; }
+
+/* a switch toggle (⤢ › Layout) */
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; cursor: pointer; }
+input.switch { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 28px; border-radius: 14px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+input.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+input.switch:checked { background: var(--accent); }
+input.switch:checked::after { transform: translateX(22px); }
+
+/* Para progress bar in the header (parabar.js, 25 Oct 2026; refined 27 Oct 2026): pages of the para as cells, the four
+   quarters at the print's marks, pages behind you filled, the open page lit; right to left like the book. Tap or drag to go.
+   Expanded: its own thin row under the title; compact: inline in the one header row (body.hdr-compact). */
+.parabar { --pb-fill-a: #1fae72; --pb-fill-b: #9fdc6a; --pb-now: #f2cf5b; --pb-ink: #eef6f1;
+  position: relative; z-index: 15; display: flex; align-items: center; gap: 10px; padding: 2px 8px 6px 12px; color: var(--pb-ink);
+  font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+body.no-parabar .parabar { display: none; }
+.pb-para { display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 28px; }
+.pb-k { font-size: 8px; letter-spacing: .18em; opacity: .6; }
+.pb-n { font-size: 18px; font-weight: 700; color: var(--gold-2); }
+.pb-stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; min-width: 54px; }
+.pb-pg b { font-size: 15px; } .pb-pg i { font-style: normal; font-size: 11px; opacity: .6; }
+.pb-q { font-size: 10.5px; letter-spacing: .03em; color: var(--pb-now); opacity: .95; white-space: nowrap; }
+.pb-toggle { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .8; cursor: pointer; display: grid; place-items: center; margin-left: -4px; }
+.pb-toggle:hover { background: rgba(255,255,255,.1); opacity: 1; }
+.pb-toggle svg.ic { width: 18px; height: 18px; }
+.pb-track { position: relative; flex: 1; min-width: 0; height: 26px; display: flex; align-items: center; cursor: pointer; touch-action: none; outline: none; }
+.pb-track:focus-visible .pb-rail { box-shadow: 0 0 0 2px var(--pb-now); }
+.pb-rail { position: relative; width: 100%; height: 10px; border-radius: 5px; overflow: hidden; background: rgba(0,0,0,.3);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); transition: height .15s; }
+.pb-rail > div { position: absolute; inset: 0; }
+.pb-zone { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,.03); transition: background .3s; }
+.pb-zone:nth-child(even) { background: rgba(255,255,255,.07); }
+.pb-zone.on { background: rgba(242,207,91,.12); box-shadow: inset 0 0 0 1px rgba(242,207,91,.3); }
+.pb-fill { inset-inline-end: auto !important; width: 0; background: linear-gradient(to left, var(--pb-fill-a), var(--pb-fill-b)); transition: width .45s cubic-bezier(.2,.7,.25,1); overflow: hidden; }
+.pb-cell { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid rgba(0,0,0,.32); }
+.pb-cell:first-child { border-inline-start: 0; }
+.pb-cell.aim { background: rgba(255,255,255,.35); }
+.pb-now { inset-inline-end: auto !important; width: 0; border-radius: 2px; background: linear-gradient(180deg, #fff3b8, var(--pb-now)); box-shadow: 0 0 6px rgba(242,207,91,.6); transition: inset-inline-start .45s cubic-bezier(.2,.7,.25,1), width .45s; }
+.pb-marks { position: absolute; inset: 0; pointer-events: none; }
+.pb-mark { position: absolute; top: 0; bottom: 0; width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.pb-mark i { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-inline-start: -1px; background: rgba(255,255,255,.9); border-radius: 1px; }
+.pb-mark span { position: absolute; top: -4px; transform: translateX(50%); font-size: 9px; font-weight: 700; line-height: 1; padding: 0 3px; border-radius: 4px; background: #0e3a2b; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
+.pb-mark.past i { background: #0b3a26; } .pb-mark.past span { color: var(--pb-fill-b); }
+.pb-bubble { position: absolute; top: calc(100% + 6px); transform: translateX(-50%); padding: 4px 9px; border-radius: 9px; text-align: center; line-height: 1.1;
+  background: rgba(10,20,16,.94); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 1px rgba(242,207,91,.45); white-space: nowrap; pointer-events: none; z-index: 30; }
+.pb-bubble b { font-size: 16px; color: var(--pb-now); } .pb-bubble small { display: block; font-size: 10px; opacity: .8; }
+/* compact: inline, a thinner rail and one line of numbers */
+body.hdr-compact .parabar { order: 2; flex: 1; min-width: 0; padding: 0 0 0 4px; gap: 7px; }
+body.hdr-compact .pb-para { flex-direction: row; min-width: 0; }
+body.hdr-compact .pb-k { display: none; }
+body.hdr-compact .pb-n { font-size: 13px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(217,185,104,.55); }
+body.hdr-compact .pb-track { height: 30px; }
+body.hdr-compact .pb-rail { height: 5px; }
+body.hdr-compact .pb-mark i { top: 9px; bottom: 9px; }
+body.hdr-compact .pb-mark span { top: 0; font-size: 8px; padding: 0 2px; background: transparent; box-shadow: none; opacity: .85; }
+body.hdr-compact .pb-stat { flex-direction: row; align-items: baseline; gap: 6px; min-width: 0; }
+body.hdr-compact .pb-pg b { font-size: 13px; }
+@media (max-width: 460px) { body.hdr-compact .pb-q { display: none; } }
+/* the page under the finger, small (hold or drag on the bar, 26 Oct 2026) */
+.pb-peek { position: fixed; z-index: 31; width: min(212px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 10px 10px; border-radius: 12px; pointer-events: none;
+  background: var(--surface, #fffdf6); color: var(--ink, #1b1b1b); box-shadow: 0 10px 28px rgba(0,0,0,.38), 0 0 0 1px rgba(242,207,91,.55); }
+.pb-peek .pk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+.pb-peek .pk-h b { font-size: 15px; } .pb-peek .pk-h span { color: var(--muted); }
+.pb-peek .pk-s { font-size: 11.5px; color: var(--muted); margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-peek .pk-s .ar { font-family: var(--qfont), serif; font-size: 14px; }
+.pb-peek .pk-thumb { position: relative; overflow: hidden; margin: 2px auto 4px; width: 100%; height: 300px; direction: ltr; border-radius: 4px; transition: opacity .12s; }
+.pb-peek .pk-scale { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; }
+.pb-peek .pk-scale .mpage { margin: 0; box-shadow: none; }
+.pb-peek .pk-scale .mpage::after { display: none; }
+.pb-peek.pk-wait .pk-thumb { opacity: .45; }
+.parabar.scrubbing .pb-rail { height: 16px; }
+body.hdr-compact .parabar.scrubbing .pb-rail { height: 10px; }
+@media (max-width: 420px) { .parabar { gap: 7px; padding-inline: 8px 4px; } .pb-stat { min-width: 46px; } }
+@media (prefers-reduced-motion: reduce) { .pb-fill, .pb-now { transition: none; } }
+
+/* the teacher's voice on / off in the bottom bar (5bn): only in Recite mode; the bar keeps every control on the Fold's 344 px cover
+   screen, with the hidden-word buttons too, by making the minimal circles a little smaller on narrow screens */
+#btn-voice[hidden] { display: none; }
+.nb.voice[aria-pressed="false"] { opacity: .7; }
+body.dock-minimal .nb.voice[aria-pressed="true"] { background: var(--dock-bg); color: var(--dock-ink); border-color: var(--dock-ink); border-width: 1.5px; }
+@media (max-width: 380px) { body.dock-minimal .nb { width: 40px; height: 40px; } body.dock-minimal .bottom { gap: 6px; padding-left: 6px; padding-right: 6px; } body.dock-minimal .hide-grp, body.dock-minimal .go-wrap { gap: 4px; } }
+@media (max-width: 400px) { body.dock-full.hiding .nb.voice .nb-lbl { display: none; } }
+/* Go to: one box for a page, an ayah, a surah or a juz */
+.nav-any { gap: 8px; margin: 4px 0; } .nav-any input { flex: 1; min-width: 0; font-size: 16px; }
+#nav-q-msg.bad { color: var(--bad); }
+/* Keep on track (5bo teacher flow): the word due, outlined (never a box over the page: an outline on the word itself), and the voice button's third state */
+.w.s-due { outline: 2px dashed color-mix(in srgb, var(--accent, #0b6b4f) 80%, transparent); outline-offset: 2px; border-radius: 4px; }
+/* the words the teacher's voice is saying, while it says them (5cb): the learner sees where the voice is and where to carry on */
+.w.s-say { box-shadow: inset 0 -0.18em 0 color-mix(in srgb, #2f6fd6 70%, transparent); background: color-mix(in srgb, #2f6fd6 12%, transparent); border-radius: 4px; }
+.nb.voice[data-track="true"] { color: var(--accent, #0b6b4f); }
+body.dock-minimal .nb.voice[data-track="true"] { border-color: var(--accent, #0b6b4f); color: var(--accent, #0b6b4f); }
+
+/* ---- Recite / Memorise colours on a juz start row (the user, 31 Oct 2026: "On the juz highlights, when you are reading on those
+   words it should be a lighter green, and lighter red ... because remember there is a black background on it"; ARCHITECTURE 5bp).
+   The band is #111 on the light pages (white on black, as the print) and #e8e6df in dark mode, so the row gets its own colour tokens:
+   bright tints of the same hues on the black band (each >= 4.5:1 against #111, test/teacher_voice.test.js reads them from here),
+   darker page colours on a light band (dark mode #e8e6df, the colour look's #fbd5b4). Every state's text is set inside the row (they kept the page's ink: black on black).
+   Scoped to .ml.juz-row only. */
+body:not([data-theme="dark"]) .ml.juz-row { --ok: #6ee39a; --bad: #ff8a80; --warn: #ffc061; --info: #9cc0ff; --hint: #d0b0ff; --unsure: #c4c4c4; --ink: #fff; --accent: #6ee39a; }
+body[data-theme="dark"] .ml.juz-row, .mpage.tajweed .ml.juz-row { --ok: #17633a; --bad: #b3261e; --warn: #8a5200; --info: #2d5fa8; --hint: #6b3fa3; --unsure: #5f5f5f; --ink: #111; --accent: #0b5a43; }
+/* the print's traced band words (page fonts, 5co): the same tokens as the band row */
+body:not([data-theme="dark"]) .mpage.pagefont .w.jz { --ok: #6ee39a; --bad: #ff8a80; --warn: #ffc061; --info: #9cc0ff; --hint: #d0b0ff; --unsure: #c4c4c4; --ink: #fff; --accent: #6ee39a; }
+body[data-theme="dark"] .mpage.pagefont .w.jz { --ok: #17633a; --bad: #b3261e; --warn: #8a5200; --info: #2d5fa8; --hint: #6b3fa3; --unsure: #5f5f5f; --ink: #111; --accent: #0b5a43; }
+.ml.juz-row .w:is(.s-missing,.s-substituted,.s-order,.s-tashkeel,.s-uncertain,.s-reported,.s-fixed,.s-corrected,.s-repeated,.s-extra) { color: var(--ink); }
+.ml.juz-row .w.s-correct { color: var(--ok); }
+.ml.juz-row .w.s-heard { color: color-mix(in srgb, var(--ok) 60%, var(--ink)); }
+.ml.juz-row .w.s-hint { color: var(--hint); background: color-mix(in srgb, var(--hint) 22%, transparent); }
+.ml.juz-row .w.s-missing { background: color-mix(in srgb, var(--bad) 30%, transparent); text-decoration-color: var(--bad); }
+.ml.juz-row .w.s-substituted, .ml.juz-row .w.s-reported { background: color-mix(in srgb, var(--bad) 38%, transparent); text-decoration-color: var(--bad); }
+.ml.juz-row .w:is(.s-repeated,.s-order) { background: color-mix(in srgb, var(--warn) 32%, transparent); text-decoration-color: var(--warn); }
+.ml.juz-row .w.s-tashkeel { background: color-mix(in srgb, var(--info) 32%, transparent); text-decoration-color: var(--info); }
+.ml.juz-row .w.s-uncertain { color: var(--unsure); background: color-mix(in srgb, var(--unsure) 22%, transparent); }
+.ml.juz-row .w:is(.s-fixed,.s-corrected) { background: color-mix(in srgb, var(--warn) 40%, transparent); }
+.ml.juz-row .w.s-fixed { text-decoration-color: var(--warn); } .ml.juz-row .w.s-corrected { text-decoration-color: var(--bad); }
+.ml.juz-row .w.s-extra { outline-color: var(--warn); }
+body.hide-unsure .ml.juz-row .w.s-uncertain { background: transparent; color: var(--ink); }
+/* the ayah / line highlight: a lighter wash on the black band */
+body:not([data-theme="dark"]):not(.hl-line) .mpage:not(.tajweed) .ml.juz-row .w.s-ayah, body:not([data-theme="dark"]) .mpage:not(.tajweed) .ml.juz-row .hl-band.hb-ayah { background: rgba(255, 255, 255, .18); box-shadow: none; }
+body:not([data-theme="dark"]):not(.hl-line) .mpage:not(.tajweed) .ml.juz-row .w.s-current, body:not([data-theme="dark"]) .mpage:not(.tajweed) .ml.juz-row .hl-band.hb-current { background: rgba(156, 192, 255, .32); }
+/* Hidden mode on the band: the hidden word's place a light wash (it was a 6 % black wash: invisible on black), a peek in the bright hint */
+body:not([data-theme="dark"]) .mpage:not(.tajweed) .ml.juz-row .w.hidden-w { background: transparent; }
+.ml.juz-row .w.hidden-w.peek, .ml.juz-row .w.hidden-w.peek *, .ml.juz-row .w.peek { color: var(--hint) !important; -webkit-text-fill-color: var(--hint) !important; }
+.ml.juz-row .w.s-due { outline-color: var(--accent); }
+/* the print's letters are a little heavier than the font's (the user's al-Layl pair, 1 Nov 2026): our ink 0.915 of the print's on
+   141 pages, 1.047 with a .008em stroke (likeness 0.662 -> 0.663); .006em is the print's weight (tools/printcmp README) */
+.mpage.print .w { -webkit-text-stroke: .006em currentColor; }
+
+/* ---- Focus view (the user, 1 Nov 2026, ARCHITECTURE.md 5br; app.js focusView / placeFocus): the open book with the page being
+   read filling the screen and a slice of the facing page cut off at the screen edge; no header, tiny controls in their own slim
+   row under the page (never over it), full screen. ---- */
+.reader.focus-view { align-items: flex-start; overflow-x: hidden; }
+.spread.focus { flex: none; justify-content: flex-start; gap: 2px; position: relative; width: auto; }
+/* the spine: a deeper crease than the plain two-page view, the shade falling on both pages */
+.spread.focus::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; transform: translateX(-50%); pointer-events: none; z-index: 3;
+  background: linear-gradient(to right, transparent, rgba(60,40,10,.10) 30%, rgba(30,18,4,.32) 50%, rgba(60,40,10,.10) 70%, transparent); }
+body[data-theme="dark"] .spread.focus::before { background: linear-gradient(to right, transparent, rgba(0,0,0,.45) 50%, transparent); }
+.spread.focus:has(> .mpage:only-of-type)::before { display: none; }
+.spread.focus > .mpage { margin: 0; flex: none; }
+.spread.focus > .mpage.peek { cursor: pointer; filter: brightness(.94) saturate(.9); }
+body[data-theme="dark"] .spread.focus > .mpage.peek { filter: brightness(.8); }
+body.focus-view:not(.in-panel) .top { display: none; }
+body.focus-view:not(.in-panel) .dock { --strip: 30px; background: transparent; }
+body.focus-view:not(.in-panel) .bottom { height: auto; min-height: 0; gap: 8px; padding: 2px 8px calc(2px + env(safe-area-inset-bottom)); justify-content: center; align-items: center; border-top: 0; background: transparent; }
+body.focus-view:not(.in-panel) .nb { flex: none; width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--dock-line) 70%, transparent); background: transparent; opacity: .8; }
+body.focus-view:not(.in-panel) .nb:hover, body.focus-view:not(.in-panel) .nb:focus-visible { opacity: 1; }
+body.focus-view:not(.in-panel) .nb .nb-ico svg { width: 16px; height: 16px; }
+body.focus-view:not(.in-panel) .nb .nb-lbl, body.focus-view:not(.in-panel) .full-only, body.focus-view:not(.in-panel) .nb.pg { display: none; }
+body.focus-view:not(.in-panel) .hide-grp, body.focus-view:not(.in-panel) .go-wrap { display: flex; gap: 4px; padding: 0; background: transparent; box-shadow: none; }
+body.focus-view:not(.in-panel) .nb.go[data-state="live"]::after { top: 1px; right: 1px; width: 6px; height: 6px; }
+body.focus-view:not(.in-panel) .tray > .status-bar { font-size: 12px; }
+body.focus-view:not(.in-panel) .reader { padding: 2px; }
+
+.spread.focus > .mpage.peek-l { -webkit-mask-image: linear-gradient(to left, #000 calc(var(--peek) - var(--fade)), transparent var(--peek)); mask-image: linear-gradient(to left, #000 calc(var(--peek) - var(--fade)), transparent var(--peek)); }
+.spread.focus > .mpage.peek-r { -webkit-mask-image: linear-gradient(to right, #000 calc(var(--peek) - var(--fade)), transparent var(--peek)); mask-image: linear-gradient(to right, #000 calc(var(--peek) - var(--fade)), transparent var(--peek)); }
+
+/* ---- Full screen and Focus view on the page itself (the owner, 2 Nov 2026, ARCHITECTURE.md 5bv (C); web/js/fullpage.js).
+   fs-page: Focus view or the browser's full screen: no app header, the para dots in the page's own top margin over its header
+   row. fs-margin (whole page): the bar's controls sit in the page's bottom margin beside the page number, منزل and the
+   catchword (placed by measuring, never over them), the bar's row is gone and the page takes its room. ---- */
+.nb.home { display: none; }
+body.focus-view:not(.in-panel) .nb.home, body.fs-page:not(.in-panel) .nb.home, #mbtns .nb.home { display: flex; }
+body.fs-page:not(.in-panel) .top { display: none; }
+body.fs-page:not(.in-panel) .dock { --strip: 30px; background: transparent; }
+body.fs-margin:not(.in-panel) .bottom { display: none; }
+body.focus-view:not(.in-panel) .bottom { flex-wrap: wrap; }
+@media (max-width: 380px) { body.focus-view:not(.in-panel) .bottom { gap: 4px; } body.focus-view:not(.in-panel) .nb { width: 28px; height: 28px; } }
+.mbtns { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.mbtns .mb-held { display: none; }
+.mbtns .mb-slot { position: absolute; display: flex; align-items: center; gap: 6px; pointer-events: auto; transition: opacity .15s; }
+.mbtns.settling .mb-slot { opacity: 0; pointer-events: none; }
+body.dock-away .mbtns, body.ui-zero:not(.ui-peek) .mbtns { display: none; }
+#mbtns .hide-grp, #mbtns .go-wrap { display: flex; flex: none; gap: 3px; padding: 0; margin: 0; background: transparent; box-shadow: none; border-radius: 0; }
+#mbtns .nb { flex: none; width: var(--mb, 28px); height: var(--mb, 28px); min-width: 0; min-height: 0; padding: 0; margin: 0; border-radius: 50%; gap: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--ink); opacity: .82; }
+#mbtns .nb:hover, #mbtns .nb:focus-visible { opacity: 1; }
+#mbtns .nb .nb-lbl { display: none; }
+#mbtns .nb .nb-ico { height: auto; }
+#mbtns .nb .nb-ico svg.ic { width: calc(var(--mb, 28px) * .56); height: calc(var(--mb, 28px) * .56); }
+#mbtns .nb[aria-pressed="true"] { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#mbtns .nb.go, #mbtns .nb.voice { background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--ink); border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+#mbtns .nb.go[data-state="live"] { color: var(--bad); border-color: var(--bad); position: relative; }
+#mbtns .nb.go[data-state="paused"] { color: var(--ok); border-color: var(--ok); }
+#mbtns .nb.go[data-state="live"]::after { content: ""; position: absolute; top: 0; right: 0; width: 6px; height: 6px; border-radius: 50%; background: #d33; }
+#mbtns .nb.voice[aria-pressed="false"] { opacity: .6; }
+/* the bottom margin is a little taller while it holds the controls (the page still grows: the bar's row is gone) */
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr { min-height: calc(var(--lh) * .8); align-items: center; }
+/* the header as the owner's picture (header-paper-mockup.png): small para dots, ¼ ½ ¾ circled at the quarters, the open page
+   the full dot; under them the page's own header row (para name, page number bold, surah) */
+.pdots { display: none; }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage:not(.cover) { padding-top: calc(var(--w) * .08); }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage.scan:not(.cover) { padding-top: calc(var(--w) * .06); }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pdots { display: flex; position: absolute; z-index: 1; top: calc(var(--w) * .02); left: 16%; right: 16%; height: calc(var(--w) * .052);
+  align-items: flex-end; justify-content: space-between; pointer-events: none; --pd: #0f3d2e; --pds: calc(var(--w) * .0085); padding-bottom: calc(var(--w) * .006); }
+body[data-theme="dark"].fs-page :is(#spread, .spread-stage) > .mpage .pdots { --pd: #4dbf91 !important; }
+/* Border to border (the user, 6 Nov 2026: "Full screen view should be completely full screen so that the words are as big as
+   possible ... just on top of the top border a very tiny gap for the page number and juz name"; their draft of the same day:
+   "notice the top page juz view dots and the bottom buttons ... the text at the bottom is completely gone ... no round buttons.
+   It should look like highlights"). In Focus view / full screen (ARCHITECTURE.md 5cf):
+   - the header row is one tiny line just above the frame; the para's progress is drawn ON the frame's top border (the pages
+     read so far as a green line from the right, ¼ ½ ¾ as small diamonds at the print's quarter marks, the open page a tick);
+   - under the frame only a tiny منزل; the footer's page number and catchword are gone (the page number is in the header);
+   - the controls are slim coloured highlights on the bottom border (#mbtns, fullpage.js), never round buttons;
+   - the slim Recite / Memorise / Listen strip takes the header line's place while it shows (strip-top), so no row is kept
+     free under the page; an open strip (⋯), a choice of places or the page question go under the page as before (5ar). */
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage:not(.cover) { padding-top: calc(var(--w) * .003); padding-bottom: 0; }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage.scan:not(.cover) { padding-top: calc(var(--w) * .003); }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .phdr { font-size: max(8px, calc(var(--lh) * .155)); line-height: 1.05; align-items: center; padding: 0 calc(var(--w) * .012); }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .phdr .pg { font-size: 1.15em; }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .plain-frame { position: relative; }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .plain-frame > .frame { margin-top: calc(var(--w) * .007); margin-bottom: calc(var(--w) * .007); }
+/* منزل as a tiny م and its number set into the bottom border (the user, 6 Nov 2026, later), like the mistakes number on the top border */
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr { position: relative; }
+/* the frame's bottom border touches the screen's bottom edge (the user, 6 Nov 2026: "the border must touch the bottom of the edge of the
+   screen"): no room under the outline, no reader padding below the page */
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .plain-frame > .frame { margin-bottom: calc(var(--w) * .006 + 1px); }
+body.fs-margin:not(.in-panel) .reader { padding-bottom: 0; }
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr > .mz[data-m] { position: absolute; left: 50%; top: calc(var(--w) * -.008 - 1px); transform: translate(-50%, -50%); font-size: 0; line-height: 0; }
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr > .mz[data-m]::after { content: attr(data-m); display: block; padding: 0 3px; background: var(--paper); font-size: max(8px, calc(var(--lh) * .15)); line-height: 1.1; color: var(--ink); }
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr { min-height: 0; height: 0; padding: 0; line-height: 1; justify-content: center; align-items: flex-start; font-size: max(9px, calc(var(--lh) * .2)); }
+body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr > .pl, body.fs-margin:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pftr > .cw { display: none; }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > :is(.plain-frame, .orn-frame) > .pdots { display: flex; position: absolute; z-index: 4; pointer-events: none; justify-content: space-between; --pd: #0f3d2e; top: calc(var(--w) * .007); left: calc(var(--w) * .075); right: calc(var(--w) * .02); height: 0; padding: 0;
+  align-items: center; transform: translateY(calc(var(--w) * -.003)); --pds: calc(var(--w) * .012); }
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .pdots { top: 0; height: calc(var(--w) * .012); padding: 0; align-items: center; }
+/* the page view in the top border (the user, 6 Nov 2026, later: "Those dots on top should be the page view. The dots must be tiny and
+   integrated into the border ... cut up the line more into pages"): one short piece of line per page of the para, the pages behind
+   green, the open page ink and thicker, a quarter's page a taller tick with its tiny ¼ ½ ¾ */
+/* (the user, 6 Nov 2026, later: "not added bars, just the same line cut"): the frame's own top border IS the page view: a tiny paper
+   gap cuts it after every page of the para, a wider gap at a quarter's page with its ¼ ½ ¾ above, the open page a short ink tick */
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > :is(.plain-frame, .orn-frame) > .pdots { top: calc(var(--w) * .001 - 1px); height: calc(var(--w) * .012 + 2px); transform: none; align-items: stretch; gap: 0; justify-content: stretch; }
+body.fs-page:not(.in-panel) .pdots .pd { flex: 1 1 0; width: auto; height: auto; border-radius: 0; background: transparent !important; box-shadow: none !important; }
+body.fs-page:not(.in-panel) .pdots .pd::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: max(1.5px, calc(var(--w) * .0024)); transform: translateX(50%); background: var(--paper); }
+body.fs-page:not(.in-panel) .pdots .pd:first-child::before { display: none; }
+body.fs-page:not(.in-panel) .pdots .pd.q::before { width: max(4px, calc(var(--w) * .007)); }
+body.fs-page:not(.in-panel) .pdots .pd.cur::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(2.5px, calc(var(--w) * .004)); height: 190%; transform: translate(-50%, -50%); background: var(--ink); border-radius: 1px; }
+body.fs-page:not(.in-panel) .pdots .pd.q { width: auto; height: auto; }
+body.fs-page:not(.in-panel) .pdots .pd b { border: 0; background: transparent; width: auto; height: auto; left: auto; right: 0; transform: translateX(50%);
+  font: 700 max(8px, calc(var(--w) * .013))/1 system-ui, sans-serif; bottom: calc(100% + var(--w) * .002); color: var(--ink); }
+/* the controls ARE highlights in the bottom border (the user, 6 Nov 2026, later: "instead of having buttons it should just be looking
+   like long highlights ... the symbols integrated into those buttons ... a little longer so your finger fits ... very tiny on the
+   border ... make the icons understandable without it needing to be high"): each is a long thin coloured line laid on the frame's
+   bottom border, its icon (and a tiny word where it fits) set into a gap in the line; the finger's room is the clear margin below. */
+#mbtns .mb-slot { gap: 5px; align-items: flex-start; }
+#mbtns .nb { position: relative; width: var(--mbw, 60px); height: var(--mb, 22px); border: 0; border-radius: 0; padding: 0; opacity: 1; background: none !important; color: var(--hc, var(--ink));
+  --hl: color-mix(in srgb, var(--ink) 30%, transparent); --hc: color-mix(in srgb, var(--ink) 75%, transparent); --lw: max(2px, calc(var(--mb, 22px) * .11)); }
+#mbtns .nb::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--mbl, 3px) - var(--lw) / 2); height: var(--lw); border-radius: calc(var(--lw) / 2); background: var(--hl); }
+#mbtns .nb .nb-ico { position: absolute; left: 50%; top: var(--mbl, 3px); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px; height: auto; max-height: 9px; padding: 0 2px; background: var(--paper); border-radius: 3px; line-height: 1; }
+#mbtns .nb .nb-ico svg.ic { width: clamp(7.5px, calc(var(--mb, 22px) * .32), 8.5px); height: clamp(7.5px, calc(var(--mb, 22px) * .32), 8.5px); opacity: 1; stroke-width: 2.2; }
+#mbtns .nb .nb-lbl { display: none; }
+#mbtns .nb.go, #mbtns .nb.voice { border: 0; }
+/* the app's own colours (the user, 6 Nov 2026: "properly colored according to how it is supposed to be, don't use my colors"): every
+   highlight is the neutral ink line of the bar's buttons; a control that is on (Hide while hiding, the teacher's voice) takes the
+   accent, as a pressed button does in the bar; Recite is the accent (the main action), red while it listens, green (--ok) when
+   paused, as in the bar; ■ Stop red (--bad) */
+#mbtns .nb { --hl: color-mix(in srgb, var(--ink) 34%, transparent); --hc: color-mix(in srgb, var(--ink) 80%, transparent); }
+#mbtns .nb[aria-pressed="true"] { --hl: var(--accent); --hc: var(--accent); }
+#mbtns #btn-mic { --hl: color-mix(in srgb, var(--accent) 75%, transparent); --hc: var(--accent); }
+#mbtns .nb.go[data-state="live"], #mbtns #btn-mic[data-state="live"] { --hl: var(--bad); --hc: var(--bad); }
+#mbtns #btn-mic[data-state="live"]::before { animation: hl-live 1.6s ease-in-out infinite; }
+#mbtns .nb.go[data-state="live"]::after { display: none; }
+#mbtns .nb.go[data-state="paused"], #mbtns #btn-mic[data-state="paused"] { --hl: var(--ok); --hc: var(--ok); }
+#mbtns #btn-stop { --hl: color-mix(in srgb, var(--bad) 70%, transparent); --hc: var(--bad); }
+#mbtns .nb[aria-pressed="true"] { --lw: max(3px, calc(var(--mb, 22px) * .17)); color: var(--hc); }
+#mbtns .nb, #mbtns .nb.go[data-state], #mbtns .nb.voice { color: var(--hc); }
+#mbtns .nb.voice[aria-pressed="false"] { opacity: .55; }
+#mbtns .nb:hover, #mbtns .nb:focus-visible { filter: brightness(1.1); outline: 0; }
+@keyframes hl-live { 50% { opacity: .45; } }
+body[data-theme="dark"] #mbtns .nb[aria-pressed="true"], body[data-theme="dark"] #mbtns #btn-mic { --hl: var(--accent-3); --hc: var(--accent-3); }
+body[data-theme="dark"] #mbtns #btn-mic[data-state="live"], body[data-theme="dark"] #mbtns #btn-stop { --hl: #ff8a80; --hc: #ff8a80; }
+/* the Recite bar is gone in Focus view / full screen (the user: "That listening and mistake bar should be gone"): the mistakes are a
+   small number on the frame's top border (#fs-count, fullpage.js; tap = the controls with every counter); "Go to where you are
+   reciting", a choice of places, ⋯ details and the page question still show under the page when they come */
+body.fs-margin:not(.in-panel) #tray > #recite-bar:not(.open):not(:has(.follow-btn, #rb-cands)) { display: none; }
+.fs-count { position: fixed; z-index: 16; display: none; transform: translate(-50%, -50%); min-width: 1.5em; padding: 0 4px; border: 0; border-radius: 7px; cursor: pointer;
+  font: 700 10px/12px system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ok); background: var(--paper, #fff); box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.fs-count.bad { color: var(--bad); }
+body.fs-margin:not(.in-panel):has(#recite-bar) .fs-count:not([hidden]) { display: block; }
+body.dock-away .fs-count, body.ui-zero:not(.ui-peek) .fs-count { display: none !important; }
+body.fs-margin.strip-top:not(.in-panel) .dock { --strip: 0px; }
+body.fs-margin.strip-top:not(.in-panel) #tray { --strip: 30px; }
+body.fs-margin.strip-top:not(.in-panel) #tray:not(:has(#page-check, #rb-cands, .recite-bar.open, .follow-btn)) {
+  position: fixed; z-index: 16; left: var(--st-l, 10vw); top: var(--st-t, 2px); width: var(--st-w, 80vw); height: var(--st-h, 20px); --strip: var(--st-h, 20px); overflow: hidden; background: transparent; }
+body.fs-margin.strip-top:not(.in-panel) #tray:not(:has(#page-check, #rb-cands, .recite-bar.open, .follow-btn)) > .status-bar { height: 100%; min-height: 0; padding: 0 2px; gap: 6px; background: transparent !important; border: 0; box-shadow: none; font-size: 11px; justify-content: center; }
+body.fs-margin.strip-top:not(.in-panel) #tray:not(:has(#page-check, #rb-cands, .recite-bar.open, .follow-btn)) :is(.rb-sum, .rb-pg, .rb-fix, .rb-more, .tag, .btn) { height: calc(var(--st-h, 20px) - 2px); min-height: 0; font-size: 11px; padding: 0 7px; border: 0; }
+body.fs-margin.strip-top:not(.in-panel):has(#tray > .status-bar:not(.open, #recite-bar)):not(:has(#page-check, #rb-cands, .follow-btn)) :is(#spread, .spread-stage) > .mpage:not(.peek) :is(.phdr, .pdots .pd b) { visibility: hidden; }
+.pdots .pd { position: relative; flex: none; width: var(--pds); height: var(--pds); border-radius: 50%; background: color-mix(in srgb, var(--pd) 32%, transparent); }
+.pdots .pd.done { background: color-mix(in srgb, var(--pd) 70%, transparent); }
+.pdots .pd.q { width: calc(var(--pds) * 1.7); height: calc(var(--pds) * 1.7); background: var(--pd); }
+.pdots .pd.cur { width: calc(var(--pds) * 2); height: calc(var(--pds) * 2); background: var(--pd); box-shadow: 0 0 0 calc(var(--pds) * .45) color-mix(in srgb, var(--pd) 22%, transparent); }
+.pdots .pd b { position: absolute; left: 50%; bottom: calc(100% + var(--w) * .006); transform: translateX(-50%); display: grid; place-items: center; width: calc(var(--w) * .03); height: calc(var(--w) * .03);
+  border: 1px solid var(--ink); border-radius: 50%; font: 700 calc(var(--w) * .018)/1 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+
+/* ---- Paper (the owner, 2 Nov 2026: "In paper mode the background of the mushaf is still white ... the page looks like that with
+   the proper shadowing etc with paper color background"): in the Paper theme the page is warm cream paper (CSS gradients only:
+   a light centre, a faint warm edge, a fine grain), the book's page edges on the outer side and a soft shadow, in every look and
+   view; Light keeps white, Dark its own colours. Ink #15120c on #f7efda is 17:1. ---- */
+body[data-theme="paper"] #reader { background: linear-gradient(180deg, #ebe0c6, #e3d6b8); }
+body[data-theme="paper"] .mpage.print, body[data-theme="paper"] .mpage.tajweed, body[data-theme="paper"] .mpage.qul, body[data-theme="paper"] .mpage.scan, body[data-theme="paper"] .mpage.madani {
+  --paper: #f7efda; --ink: #15120c; color: #15120c; background-color: #f7efda;
+  background-image: radial-gradient(120% 85% at 50% 42%, rgba(255,253,244,.6), rgba(255,253,244,0) 62%),
+    radial-gradient(150% 120% at 50% 50%, rgba(0,0,0,0) 64%, rgba(150,108,38,.14) 100%),
+    repeating-linear-gradient(0deg, rgba(120,88,30,.02) 0 1px, rgba(0,0,0,0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120,88,30,.015) 0 1px, rgba(0,0,0,0) 1px 4px); }
+body[data-theme="paper"] .mpage.side-r { box-shadow: 1px 0 0 #f1e7cf, 2px 1px 0 #e7dcbf, 3px 1px 0 #ddd0b0, 4px 2px 0 #d3c5a2, 5px 2px 0 #c8b994, 6px 3px 0 #bcad87,
+  0 1px 2px rgba(60,40,10,.2), 4px 12px 30px -8px rgba(60,40,10,.42); }
+body[data-theme="paper"] .mpage.side-l { box-shadow: -1px 0 0 #f1e7cf, -2px 1px 0 #e7dcbf, -3px 1px 0 #ddd0b0, -4px 2px 0 #d3c5a2, -5px 2px 0 #c8b994, -6px 3px 0 #bcad87,
+  0 1px 2px rgba(60,40,10,.2), -4px 12px 30px -8px rgba(60,40,10,.42); }
+body[data-theme="paper"] .mpage.scan img { mix-blend-mode: multiply; }
+body[data-theme="paper"] .mpage.scan .w.hidden-w { background: var(--paper) !important; }
+body[data-theme="paper"] .mpage.scan.hide-numbers .w.end { background: var(--paper); }
+/* Ultra minimal while hiding with Recite running is the widest bar (Hide, ‹, ≪, What to hide, Recite, ■, voice, More): smaller
+   circles on the Fold's cover screen so it stays inside 344 px (5bn, 5bv (C)) */
+@media (max-width: 380px) { body.dock-minimal.hiding .nb { width: 34px; height: 34px; } body.dock-minimal.hiding .bottom { gap: 6px; } body.dock-minimal.hiding .hide-grp, body.dock-minimal.hiding .go-wrap { gap: 3px; } }
+
+/* ---------- The Madani 15-line layouts (1405 / 1421 / 1441, the user's item 5 of 7 Nov 2026, ARCHITECTURE 5ck) ----------
+   One double frame, 15 rows with no rules (the Madani print has none), each row justified by its spaces (fitLines: never
+   stretched), the KFGQPC Hafs font; the juz / hizb and the surah above, the page number below in the middle. */
+.mpage.madani .frame { padding: 0 calc(var(--w) * .02); }
+.mpage.madani .ml { border-bottom: 0; }
+.mpage.madani .w { -webkit-text-stroke: 0; }
+.mpage.madani .w.end { padding: 0 .04em; }
+/* the header and page number in an ordinary Arabic font: the Hafs font draws every digit as an ayah-number circle */
+.mpage.madani .phdr, .mpage.madani .pftr { font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', serif; font-size: calc(var(--lh) * .4); }
+.mpage.madani .phdr .pg { display: none; }
+.mpage.madani .pftr { justify-content: center; }
+.mpage.madani .pftr .mz, .mpage.madani .pftr .cw { display: none; }
+.mpage.madani .pftr .pl { font-size: .8em; color: var(--ink); }
+.mpage.madani .surah-hdr.mdn { justify-content: center; width: calc(var(--w) * .8); height: calc(var(--lh) * .86); border: calc(var(--w) * .006) double var(--ink); border-radius: calc(var(--lh) * .43); font-size: calc(var(--lh) * .5); }
+.mpage.madani .surah-hdr.mdn .sn { font-weight: normal; }
+/* the first two pages: their rows in the middle of the frame, the frame as tall as 15 rows */
+.mpage.madani.mopen .frame { min-height: calc(var(--lh) * var(--rows)); display: flex; flex-direction: column; justify-content: center; }
+body[data-theme="dark"] .mpage.madani .w.end:not([class*="s-"]) { color: inherit; }
+/* ---- 5ci (the user, 7 Nov 2026, items 9-11): Focus view / full screen.
+   - Item 10, "Don't make the marker a line rather make it light up and turn green each line section as you go per page": no marker
+     tick; each page's section of the frame's top border is the border itself (outline and double rule), recolour only: the pages
+     before the open page green (--ok), the open page lit (a light green) and filled full green from its right end as far as the
+     reciter has come (--f, fullpage.js paintProgress), later pages the plain ink line. The colour is laid on with mix-blend-mode
+     lighten (dark theme: darken), so only the ink of the lines turns green and the paper between them stays paper: no added bars.
+     .pdots has no z-index (no stacking context of its own), so its sections blend with the frame drawn under them.
+   - Item 9: the page view shows only its own state (no highlight colours, no reading highlight on or over the top border).
+   - Item 9, the gap at the bottom: no row is kept free for the Recite strip under the page (the Recite bar is not shown here, 5cf);
+     a Memorise / Listen strip that cannot sit on the header line takes its room only while it shows.
+   - Item 11: while Chrome's own full-screen notice shows at the bottom (fs-notice, fullpage.js), the bottom-border controls step
+     aside (faded, not tappable). ---- */
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > :is(.plain-frame, .orn-frame) > .pdots { z-index: auto; --lit: var(--ok); --lit-2: color-mix(in srgb, var(--ok) 42%, var(--paper)); }
+body.fs-page:not(.in-panel) .pdots .pd.cur::after { content: none; }
+body.fs-page:not(.in-panel) .pdots .pd > i { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: lighten; }
+body.fs-page:not(.in-panel) .pdots .pd.done > i { background: var(--lit); }
+body.fs-page:not(.in-panel) .pdots .pd.cur > i { background: linear-gradient(to left, var(--lit) 0 calc(var(--f, 0) * 100%), var(--lit-2) calc(var(--f, 0) * 100%) 100%); }
+body[data-theme="dark"].fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage .pdots { --lit: #4dbf91; --lit-2: color-mix(in srgb, #4dbf91 45%, var(--paper)); }
+body[data-theme="dark"].fs-page:not(.in-panel) .pdots .pd > i { mix-blend-mode: darken; }
+body.fs-page:not(.in-panel) .pdots .pd > b { z-index: 1; }
+body.fs-margin:not(.in-panel) .dock { --strip: 0px; }
+body.fs-notice #mbtns .mb-slot, body.fs-notice.fs-page:not(.in-panel) .bottom { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s; }
+/* ---- 5ci (B) (the user's issue 1, 8 Nov 2026: white vertical lines between the lit sections of the top border). Causes: (1) the page
+   view strip ran from the outline to 1px past the double rule (.012w + 2px), so each page cut (.pd::before, a paper bar) and the lit
+   layer (.pd > i) also lay over the first row under the border: over a juz start's dark band the cuts were white bars and the lit
+   layer solid green blocks; (2) the lit pages were still cut from each other by paper gaps. Now the strip is exactly the frame's top
+   border (the double rule: top 0, as the frame's top margin collapses through .plain-frame; height --bt, the border's width as the
+   browser drew it, measured by fullpage.js fitStrips: borders snap to device pixels), the lit part (pages before the open one and the
+   open page) is ONE layer on the strip (.pdots::before: --lit to the reciter's place on the open page, --lit-2 to its end), so no seam
+   can fall between two sections whatever the rounding, and the cuts stay only in the pages still to come (a quarter's wider cut and its
+   ¼ ½ ¾ label kept; in the lit part the label alone marks the quarter). --n / --ci / --f are set on the strip by fullpage.js. ---- */
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > .plain-frame > .pdots { top: 0; height: var(--bt, calc(var(--w) * .006)); }
+body.fs-page:not(.in-panel) .pdots .pd > i { display: none; }
+body.fs-page:not(.in-panel) .pdots :is(.pd.done, .pd.cur)::before { display: none; }
+body.fs-page:not(.in-panel) .pdots::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: lighten;
+  --a: calc((var(--ci, 0) + var(--f, 0)) / var(--n, 1) * 100%); --b: calc((var(--ci, 0) + 1) / var(--n, 1) * 100%);
+  background: linear-gradient(to left, var(--lit) 0 var(--a), var(--lit-2) var(--a) var(--b), transparent var(--b) 100%); }
+body[data-theme="dark"].fs-page:not(.in-panel) .pdots::before { mix-blend-mode: darken; }
+/* ---- 5cp (the user, 12 Nov 2026: "Small white lines are still showing on the top", printed page ٦١٣ again): the cuts left in the pages
+   still to come (.pd::before, paper-coloured bars across the double rule) were those white lines: over a juz start's dark band, and
+   wherever the border is dark, each cut reads as a white tick. No page is cut on the top border any more: the border stays one unbroken
+   double rule, the lit part shows how far the reciter is, and the quarters keep their ¼ ½ ¾ labels above the border (.pd b). ---- */
+body.fs-page:not(.in-panel) .pdots .pd::before { display: none; }
+/* ---- 5cr (the user, 30 Nov 2026: "The top bar is just one single continuous line it is not separated into pages as it was before"):
+   the top border is cut into its pages again by colour alone: every other page's piece is a second tone (--lit-alt among the pages
+   read, --todo-alt among the pages to come), laid on the frame's lines by the same blend as the lit part, so no paper-coloured cut
+   (the white ticks of 8 / 12 Nov) ever crosses the rule. The pieces are one gradient, --pieces (pagedots.js borderPieces). ---- */
+body.fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage > :is(.plain-frame, .orn-frame) > .pdots { --lit-alt: color-mix(in srgb, var(--ok) 62%, var(--paper)); --todo-alt: color-mix(in srgb, var(--ink) 38%, var(--paper)); }
+body[data-theme="dark"].fs-page:not(.in-panel) :is(#spread, .spread-stage) > .mpage .pdots { --lit-alt: color-mix(in srgb, #4dbf91 62%, var(--paper)); }
+body.fs-page:not(.in-panel) .pdots::before { background: var(--pieces, linear-gradient(to left, var(--lit) 0 var(--a), var(--lit-2) var(--a) var(--b), transparent var(--b) 100%)); }
+/* ---- 5cr (the user, 30 Nov 2026: "It doesn't show the Pop-Up to say go to where you are reciting any longer"): the button was there but
+   could not be seen. On a phone the slim strip's chips left it 20 px (an ellipsis); in Focus view / full screen the strip has no row
+   (--strip 0, 5ci) or sits clipped on the header line (strip-top, 18 px high), so it was off screen or cut. Now, while it shows, the
+   strip keeps only the mistakes chip and ⋯ beside it, and in Focus view / full screen the tray takes a row of its own under the page
+   (the page refits above it, never covered: recite.js drawFollow calls refit) until it is tapped or the page is reached again. ---- */
+.recite-bar:not(.open):has(.follow-btn) > :not(.follow-btn, .rb-sum, .rb-more) { display: none !important; }
+.recite-bar:not(.open) .follow-btn { flex: 1 1 auto; min-width: 9em; }
+body.fs-margin:not(.in-panel) #tray:has(.follow-btn) { --strip: 36px; }
+/* ---- 5cr: an extra word (A / A1) said at a word colours that word teal (--extra), its own category's colour beside red (wrong /
+   missed), orange (put right / corrected at once), purple (revealed), blue (vowels) and gray (uncertain): it used to leave the word
+   green, so the mistake the counter listed could not be seen on the page (the user's 41:38 لَهٗ, 30 Nov 2026). A word that is itself a
+   mistake keeps its own colour and gets the teal line as well. A scanned page word is a picture: tint and line only; a traced page
+   word is the print's glyph in the span's colour, so it turns teal like a typeset word (transparent there hid the word: the user's
+   2:44, 17 Dec 2026). ---- */
+.w.x-extra { --extra: #00838f; box-shadow: inset 0 -3px 0 var(--extra); }
+.w.x-extra:not(.s-missing, .s-substituted, .s-corrected, .s-fixed, .s-letter, .s-order, .s-tashkeel) { color: var(--extra); background: rgba(0,131,143,.16); }
+.mpage.scan .w.x-extra:not(.s-missing, .s-substituted, .s-corrected, .s-fixed, .s-letter, .s-order, .s-tashkeel) { color: transparent; }
+body[data-theme="dark"] .w.x-extra { --extra: #4dd0e1; }
+
+/* a traced page's juz start row (17 Dec 2026): the words are the white letters of the print's band, the band itself the decor */
+.mpage.pagefont .w.jz { color: var(--ink); }
+.mpage.pagefont .w.jz.s-correct { color: var(--ok); }
+.mpage.pagefont .w.jz.s-heard { color: color-mix(in srgb, var(--ok) 60%, var(--ink)); }
+.mpage.pagefont .w.jz.s-hint { color: var(--hint); }
+.mpage.pagefont .w.jz.s-uncertain { color: var(--unsure); }
+
+/* ---- 5ct: Focus view edge to edge (the user, 17 Dec 2026): a traced page set in the typeset page's frame (mushaf.js edgeFrame), so
+   the 5cf rules above (tiny header line, para view on the top border, منزل and the controls on the bottom border) hold for it. The
+   frame's inside is the print's text block exactly; the traced page's own frame lines give way to the frame's double rule. ---- */
+.mpage.pagefont.edge > .plain-frame > .frame { padding: 0; box-sizing: content-box; position: relative; }
+.mpage.pagefont.edge .pfwrap.placed { position: absolute; }
+.mpage.pagefont.edge .pf-frame { outline: 0; box-shadow: none; }
+
+/* Pages drawn out of sight (app.js buildSpread, ARCHITECTURE 5cu): laid out and fitted like the spread on screen, never seen or tapped */
+#spread-stage { position: fixed; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; z-index: -1; contain: layout paint style; }
+#spread-stage > .spread { position: absolute; left: 0; top: 0; will-change: auto; }
+/* 5ct, second round (the user on the open Fold, 17 Dec 2026): the margin marks (quarters, rukus, a juz start) small ON the frame's side
+   border, cutting it as the typeset quarter does, on the page's outer side (a quarter beside a ruku on the spine's side) */
+.mpage.pagefont.edge .mlabel { font-size: max(7px, calc(var(--lh) * .13)); background: var(--paper); padding: .15em 0; line-height: 1.05; }
+.mpage.pagefont.edge .mlabel.ruku { font-size: max(6px, calc(var(--lh) * .09)); }
+.mpage.pagefont.edge .mlabel.juzname { font-size: max(7px, calc(var(--lh) * .12)); }
+.mpage.pagefont.edge.side-r .mlabel { left: auto; right: calc(var(--w) * -.003); transform: translate(50%, -50%); }
+.mpage.pagefont.edge.side-l .mlabel { right: auto; left: calc(var(--w) * -.003); transform: translate(-50%, -50%) rotate(180deg); }
+.mpage.pagefont.edge.side-l .mlabel.ruku { transform: translate(-50%, -50%); }
+.mpage.pagefont.edge.side-r .mlabel.quarter.inner { right: auto; left: calc(var(--w) * -.003); transform: translate(-50%, -50%) rotate(180deg); }
+.mpage.pagefont.edge.side-l .mlabel.quarter.inner { left: auto; right: calc(var(--w) * -.003); transform: translate(50%, -50%); }
