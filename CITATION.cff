@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: dataset
+title: "Open 13-line Mushaf: the South African 13-line Indo-Pak Quran as text with per-page vector fonts"
+abstract: >-
+  All 847 pages of the South African 13-line Indo-Pak mushaf (Waterval print, Taj Company layout): each page's 13 lines with
+  the Unicode text and QUL word ids (surah:ayah:word) of every word, the corrections read from the print, and per-page vector
+  fonts traced from the 800 dpi print files (one glyph per word; fonts given on request).
+authors:
+  - name: "Mikroserv"
+  - family-names: "Moosagie"
+    given-names: "Owais"
+license: CC-BY-4.0
+url: "https://mikroserv.co.za/quran/"
+repository-code: "https://github.com/owaismai/open-13-line-mushaf"
+keywords: [quran, mushaf, "13-line quran", indopak, nastaleeq, "page fonts", hifz, "quran layout", arabic]

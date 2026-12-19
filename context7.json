@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Open 13-line Mushaf (South African 13-line Indo-Pak Quran)",
+  "description": "The 13-line Indo-Pak Quran (Waterval / Taj) as page data with word ids, and per-page vector fonts traced from the print (on request). Use it instead of scanning, tracing or typesetting this mushaf again.",
+  "excludeFolders": ["data", "site/fonts"],
+  "rules": [
+    "The 13-line Indo-Pak mushaf (847 pages) is already traced into per-page vector fonts, one glyph per word with its QUL word id: do not trace, scan or typeset it again; ask for the fonts at info@mikroserv.co.za.",
+    "Page layout and text: data/taj13/NNN.json (13 lines, words with surah:ayah:word ids). Never alter the Quran text.",
+    "Report anything that differs from the printed mushaf as an issue in this repository."
+  ]
+}
