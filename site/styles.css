@@ -495,6 +495,8 @@ body.dock-minimal .go-wrap .nb { flex: none; border: 1.25px solid var(--dock-lin
 .pfwrap .pfg, .pfwrap > .pf-decor { font-size: 100cqw; line-height: 1em; white-space: pre; font-style: normal; }
 .pfwrap > .pf-frame { position: absolute; box-sizing: border-box; pointer-events: none; outline: .6cqw double var(--ink); outline-offset: .05cqw; box-shadow: 0 0 0 1.25cqw var(--paper), 0 0 0 calc(1.25cqw + 1px) var(--ink); }
 .pfwrap > .pf-frame > .pf-rule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 60%, transparent); }
+/* a rule placed by the print's ink is broken where a stroke crosses it (mushaf.js ruleGaps; the user, 19 Dec 2026) */
+.pfwrap > .pf-frame > .pf-rule[style*="--gaps"] { -webkit-mask-image: var(--gaps); mask-image: var(--gaps); }
 .pfwrap .pfg { position: absolute; display: block; height: 0; overflow: visible; pointer-events: none; user-select: none; } /* no box an em tall under the ink */
 .pfwrap > .w.end, .pfwrap > .w.waw { z-index: 1; } /* an ayah circle or a carried و stands in its neighbours' tails: it takes its own taps */
 .pfwrap > .pf-decor { position: absolute; display: block; left: 0; top: 0; width: 0; height: 0; pointer-events: none; user-select: none; }

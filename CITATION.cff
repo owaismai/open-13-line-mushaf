@@ -11,6 +11,7 @@ authors:
   - family-names: "Moosagie"
     given-names: "Owais"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.25425735"
 url: "https://mikroserv.co.za/quran/"
 repository-code: "https://github.com/owaismai/open-13-line-mushaf"
 keywords: [quran, mushaf, "13-line quran", indopak, nastaleeq, "page fonts", hifz, "quran layout", arabic]

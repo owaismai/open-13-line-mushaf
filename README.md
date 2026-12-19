@@ -6,6 +6,8 @@ for line, and it is still text: every word can be tapped, searched, copied, high
 
 ![The first page of Surah Al-Imran: typeset with a general font, and drawn with the page font traced from the print](docs/screenshots/compare-typeset-vs-traced.png)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25425735.svg)](https://doi.org/10.5281/zenodo.25425735)
+
 Data version **2026.12.17.2**: 847 pages, 77,429 words. **847 page fonts, given on request** (below).
 
 - **About the project:** [mikroserv.co.za/quran](https://mikroserv.co.za/quran/)

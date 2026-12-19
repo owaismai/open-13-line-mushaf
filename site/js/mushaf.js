@@ -453,17 +453,25 @@ function renderPageFont(container, page, opts) {
     fr.style.top = pct(pf.block[0]); fr.style.height = pct(pf.block[1] - pf.block[0]);
     const n = page.lines_per_page || 13;
     const typeOf = new Map(page.lines.map(l => [l.line, l.type]));
+    const placed = new Map((pf.rules || []).map(([k, y, gaps]) => [k, { y, gaps }]));
+    const bh = pf.block[1] - pf.block[0], fw = pf.frame[1] - pf.frame[0];
     for (let k = 1; k < n; k++) {
       // only between two rows of text: a surah heading and its basmalah have their own border in the print
       if (typeOf.get(k) !== 'ayah' || typeOf.get(k + 1) !== 'ayah') continue;
       const r = document.createElement('i');
-      r.className = 'pf-rule'; r.style.top = (k * 100 / n).toFixed(4) + '%';
+      r.className = 'pf-rule';
+      const at = placed.get(k);
+      // where the print's ink leaves room, broken where a stroke crosses it (build.py rule_lines; the user, 19 Dec 2026: "the
+      // lines ... are over the text"); a font built before that: the block's 13 equal rows
+      r.style.top = (at ? (at.y - pf.block[0]) * 100 / bh : k * 100 / n).toFixed(4) + '%';
+      if (at && at.gaps.length) r.style.setProperty('--gaps', ruleGaps(at.gaps, pf.frame[0], fw));
       fr.appendChild(r);
     }
     wrap.insertBefore(fr, decor); // under the traced ink: a margin mark near the frame stays on top
   }
   const rowOf = new Map((pf.rows || []).map(([line, y0, y1]) => [line, [y0, y1]]));
-  wrap.pfGeo = { frame: pf.frame, block: pf.block, n: page.lines_per_page || 13, rows: rowOf }; // the highlight bands' rows (drawBands)
+  wrap.pfGeo = { frame: pf.frame, block: pf.block, n: page.lines_per_page || 13, rows: rowOf,
+    rules: new Map((pf.rules || []).map(([k, y]) => [k, y])) }; // the highlight bands' rows (drawBands)
   // a juz start's row: its words are white letters on the print's black band (build.py `bands`), coloured as the typeset juz row
   const bandRows = new Set(pf.bands || []);
   const words = new Map();
@@ -1024,13 +1032,24 @@ function tuckRows(el, rows) {
 // a traced page's row as the band fills it, in the wrap's own pixels: between its two rules (the frame's 13 equal rows when
 // the page has a drawn frame, else half way to the rows above and below) and from frame side to frame side (else the
 // widest row's ends)
+// a rule's stretches left out, as the mask of its line: [[x0, x1], ...] fractions of the page -> a gradient across the frame
+function ruleGaps(gaps, f0, fw) {
+  const stops = [];
+  for (const [a, b] of gaps) {
+    const p = Math.max(0, (a - f0) * 100 / fw), q = Math.min(100, (b - f0) * 100 / fw);
+    if (q > p) stops.push(`#000 ${p.toFixed(3)}%, transparent ${p.toFixed(3)}% ${q.toFixed(3)}%, #000 ${q.toFixed(3)}%`);
+  }
+  return stops.length ? `linear-gradient(90deg, #000, ${stops.join(', ')}, #000)` : 'none';
+}
 function rowGeo(wrap, line) {
   const g = wrap.pfGeo; if (!g || line == null) return null;
   const W = wrap.offsetWidth, H = wrap.offsetHeight, n = +line, out = {};
   if (g.block) {
+    // between the row's two rules as drawn (placed by the ink when the font has them, else the 13 equal rows)
     const h = (g.block[1] - g.block[0]) / g.n;
-    out.y0 = (g.block[0] + (n - 1) * h) * H + (n > 1 ? 1 : 0); // under the rule's own pixel
-    out.y1 = (g.block[0] + n * h) * H;
+    const at = k => k <= 0 ? g.block[0] : k >= g.n ? g.block[1] : (g.rules && g.rules.get(k)) ?? g.block[0] + k * h;
+    out.y0 = at(n - 1) * H + (n > 1 ? 1 : 0); // under the rule's own pixel
+    out.y1 = at(n) * H;
   } else if (g.rows) {
     const me = g.rows.get(n);
     if (me) {
