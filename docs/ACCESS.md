@@ -18,12 +18,14 @@ word**, words can be **hidden and revealed** for memorising (each word is its ow
 
 ## How to ask
 
-Open an issue with the form **Request the page fonts** ([new issue](https://github.com/owaismai/open-13-line-mushaf/issues/new/choose)). Say who you
+Either fill in the form on our website, which comes straight to us:
+**https://mikroserv.co.za/contact/?package=13-line%20Quran%20page%20fonts** (no GitHub account needed), or
+open an issue with the form **Request the page fonts** ([new issue](https://github.com/owaismai/open-13-line-mushaf/issues/new/choose)). Say who you
 are, what it is for and whether it is free for its users. The issue is public: no phone numbers or private email there.
 
 ## What happens next
 
-1. A person at GOLDNET reads the request. **Nothing is approved automatically**, and opening the issue grants nothing.
+1. A person at Mikroserv reads the request. **Nothing is approved automatically**, and opening the issue grants nothing.
 2. We may ask questions on the issue, then answer yes or no there.
 3. If yes, we arrange how to send the files privately. They are for the project you described; do not pass them on.
 

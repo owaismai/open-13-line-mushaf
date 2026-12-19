@@ -4,13 +4,15 @@
 vector fonts traced from the printed pages.** Every page looks like the mushaf a hafiz memorised from, word for word and line
 for line, and it is still text: every word can be tapped, searched, copied, highlighted and followed while someone recites.
 
-![The same page: typeset with a general font, and drawn with the page font traced from the print](docs/screenshots/compare-typeset-vs-traced.png)
+![The first page of Surah Al-Imran: typeset with a general font, and drawn with the page font traced from the print](docs/screenshots/compare-typeset-vs-traced.png)
 
 Data version **2026.12.17.2**: 847 pages, 77,429 words. **847 page fonts, given on request** (below).
 
-- **See it working:** [GOLDNET Hifz](https://hifz.vcom.co.za) (the Quran app built on it, free) and the [reader with reporting](https://hifz.vcom.co.za/open/).
-- **Want the page fonts for your app?** You don't need to trace anything again: [ask us](docs/ACCESS.md). Every request is read
-  and decided by a person at GOLDNET; nothing is given automatically.
+- **About the project:** [mikroserv.co.za/quran](https://mikroserv.co.za/quran/)
+- **See it working:** [Rasheed Hifz App](https://hifz.vcom.co.za) (the Quran app built on it, free) and the [reader with reporting](https://hifz.vcom.co.za/open/).
+- **Want the page fonts for your app?** You don't need to trace anything again: ask us on
+  [mikroserv.co.za](https://mikroserv.co.za/contact/?package=13-line%20Quran%20page%20fonts) or with the issue form ([how](docs/ACCESS.md)). Every request is read
+  and decided by a person at Mikroserv; nothing is given automatically.
 - **Found something that differs from your printed mushaf?** Report it from the reader (no account) or open an
   [issue](https://github.com/owaismai/open-13-line-mushaf/issues).
 
@@ -36,7 +38,7 @@ letters, and real text.
 | Follow a reciter word by word | no | yes | **yes** |
 | Size of the whole mushaf | hundreds of MB | ~1 MB font | **~60 MB, ~70 KB a page** |
 
-![A close-up: every stroke is a vector outline traced from the print](docs/screenshots/closeup-p3.png)
+![A close-up: every stroke is a vector outline traced from the print](docs/screenshots/closeup.png)
 
 ## How it was made
 
@@ -56,7 +58,7 @@ letters, and real text.
 6. **Drawing.** The page is drawn at font size = page width; each glyph is placed at its word's box. The frame and the 13 row
    rules are drawn by the reader, so they stay crisp at every size.
 
-All 847 pages were built this way and have been live in GOLDNET Hifz since 17 December 2026.
+All 847 pages were built this way and have been live in the Rasheed Hifz App since 17 December 2026.
 
 ## What the page fonts give you
 
@@ -64,7 +66,7 @@ All 847 pages were built this way and have been live in GOLDNET Hifz since 17 De
 - **Every word tappable.** Each word is one glyph with its own box, tied to its QUL word id (`surah:ayah:word`): tap it to get its
   text, its ayah, its audio, a translation.
 - **Real text.** Search, copy (with the Unicode text), highlight an ayah, screen readers read it.
-- **Recitation tracking.** A reciter can be followed and corrected word by word on the printed page (as GOLDNET Hifz does).
+- **Recitation tracking.** A reciter can be followed and corrected word by word on the printed page (as the Rasheed Hifz App does).
 - **Memorisation.** Hide and reveal single words or ayahs; each word's ink is in its own glyph, so a hidden word leaves nothing behind.
 - **Fully vector.** Sharp at any zoom and on any screen, about 70 KB a page instead of a large picture.
 - **Every page.** All 847 pages, the opening pages with their illumination, surah headings, ayah circles, ruku and quarter marks,
@@ -80,11 +82,11 @@ Each page comes as a font (`NNN.woff2`, one glyph per word) and a placement file
 as fractions of the page), used with this repository's `data/taj13/NNN.json` (the page's text). The example that comes with
 them draws a page in about 80 lines with no library:
 
-![The example: a page drawn from its font alone, a tapped word giving its text and id](docs/screenshots/example-pagefont.png)
+![The example: the first page of Surah Al-Imran drawn from its font alone, a tapped word (عَلَيْهِ, 3:5:5) giving its text and id](docs/screenshots/example-pagefont.png)
 
-## GOLDNET Hifz: the app built on it
+## The Rasheed Hifz App: built on it
 
-[GOLDNET Hifz](https://hifz.vcom.co.za) is a free Quran app for huffaz and students, made in South Africa, that uses these pages. Besides
+The [Rasheed Hifz App](https://hifz.vcom.co.za) is a free Quran app for huffaz and students, made in South Africa, that uses these pages. Besides
 reading, it listens:
 
 - **Recite** listens to you recite from memory, finds where you are anywhere in the Quran, and follows you word by word on the
@@ -100,9 +102,9 @@ reading, it listens:
 Its speech recognition runs on our own server (no third-party service); recordings are kept for improving recognition only when a
 reciter switches that on. More in [docs/HIFZ_APP.md](docs/HIFZ_APP.md).
 
-| Opening pages | A page in the app | Two pages on a tablet |
+| The opening pages | Surah Al-Imran on a phone | Two pages on a tablet |
 |---|---|---|
-| ![](docs/screenshots/app-phone-p1-opening.png) | ![](docs/screenshots/app-phone-p3-traced.png) | ![](docs/screenshots/app-tablet-p2-3-traced.png) |
+| ![](docs/screenshots/app-phone-p1-opening.png) | ![](docs/screenshots/app-phone.png) | ![](docs/screenshots/app-tablet.png) |
 
 ## What else is in this repository
 
@@ -133,4 +135,6 @@ reciter switches that on. More in [docs/HIFZ_APP.md](docs/HIFZ_APP.md).
 - **The Quran text, word ids and the base layout:** the Quranic Universal Library (qul.tarteel.ai) and Quran.com. Do not alter the text.
 
 With thanks to the publishers of the South African 13-line mushaf, who gave us the files they print from, to QUL / Tarteel,
-Quran.com and QuranWBW. Made by GOLDNET, South Africa.
+Quran.com and QuranWBW.
+
+Made by **Mikroserv**, South Africa ([mikroserv.co.za](https://mikroserv.co.za/quran/)). Created by **Owais Moosagie**.

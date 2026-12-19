@@ -1,12 +1,12 @@
 name: Request the page fonts
-description: Ask to use the 847 traced page fonts (and their placement files) in your app or project. Every request is reviewed by GOLDNET by hand.
+description: Ask to use the 847 traced page fonts (and their placement files) in your app or project. Every request is reviewed by Mikroserv by hand.
 title: "Page font request: "
 labels: ["access request"]
 body:
   - type: markdown
     attributes:
       value: |
-        The page fonts are not in this repository. They are given only after GOLDNET has read your request and agreed to it;
+        The page fonts are not in this repository. They are given only after Mikroserv has read your request and agreed to it;
         nothing is approved or sent automatically, and opening this issue grants nothing. See docs/ACCESS.md.
         **This issue is public: do not put a phone number or private email here.** We reply on this issue to arrange the rest.
   - type: input

@@ -251,7 +251,7 @@ function about() {
   sheet.innerHTML = `<div class="om-card"><h2>Open 13-line Mushaf</h2>
     <p>The 13-line Indo-Pak mushaf typeset as Unicode text, so apps can search it, highlight words and follow recitation, while every page looks like the printed mushaf: the same lines, the same letter shapes, the same marks in the margin.</p>
     <p>It is a work in progress. Where a page here differs from your printed mushaf, tap the spot and report it. Each report is checked against the print and fixed in the open data, never by editing the Quran text.</p>
-    <p class="om-small">Text, word data and layout: Quranic Universal Library (qul.tarteel.ai) and Quran.com. Layout modelled on the Taj Company 13-line print. Font: Indopak Nastaleeq (QuranWBW), adjusted to the print with the Quran.com team's permission. Made by GOLDNET.</p>
+    <p class="om-small">Text, word data and layout: Quranic Universal Library (qul.tarteel.ai) and Quran.com. Layout modelled on the Taj Company 13-line print. Font: Indopak Nastaleeq (QuranWBW), adjusted to the print with the Quran.com team's permission. Made by Mikroserv, created by Owais Moosagie.</p>
     ${gh ? `<p><a href="${gh}" target="_blank" rel="noopener">The project on GitHub</a> · <a href="${gh}/issues" target="_blank" rel="noopener">all reports</a></p>` : ''}
     <div class="om-actions"><button class="om-btn om-primary" id="om-ok">Read</button></div></div>`;
   $('#om-ok').onclick = () => { closeSheet(); history.replaceState(null, '', `#/p/${S.page}`); };

@@ -1,7 +1,7 @@
-# GOLDNET Hifz
+# Rasheed Hifz App
 
 **https://hifz.vcom.co.za**: a free Quran app for memorising and revising, on the South African 13-line mushaf drawn from the page fonts in
-this repository. Made by GOLDNET in South Africa. Works in any modern browser (phone, tablet, Galaxy Fold, computer); an Android
+this repository. Made by Mikroserv in South Africa, created by Owais Moosagie. Works in any modern browser (phone, tablet, Galaxy Fold, computer); an Android
 app adds Do Not Disturb while you recite.
 
 ## Reading
@@ -14,7 +14,7 @@ app adds Do Not Disturb while you recite.
 
 | | |
 |---|---|
-| ![](screenshots/app-phone-p3-traced.png) | ![](screenshots/app-settings.png) |
+| ![](screenshots/app-phone.png) | ![](screenshots/app-settings.png) |
 
 ## Reciting
 
@@ -38,7 +38,7 @@ app adds Do Not Disturb while you recite.
 
 ## Privacy
 
-Speech recognition runs on GOLDNET's own server: no third-party speech service, no Claude, no Google. Your recitation is not kept
+Speech recognition runs on our own server: no third-party speech service, no Claude, no Google. Your recitation is not kept
 for improving recognition unless you switch *Help improve recognition* on (off by default), and you can delete it.
 
 ## The page fonts

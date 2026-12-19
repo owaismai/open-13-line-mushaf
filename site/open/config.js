@@ -1,4 +1,4 @@
-// The static copy of the reader (exported by GOLDNET Hifz tools/open_mushaf/export.js). Pages from ../../data; the font patched
+// The static copy of the reader (exported by the Hifz app's tools/open_mushaf/export.js). Pages from ../../data; the font patched
 // to the print from ../fonts (made by font/fetch_font.sh, not in git), else the font as published on QUL's CDN.
 export default {
   mushaf: 'taj13',
